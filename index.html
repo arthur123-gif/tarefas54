@@ -1,0 +1,910 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rataiada - TAREFAS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-purple: rgb(76, 16, 214);
+            --dark-purple: #7c3aed;
+            --light-purple:rgb(144, 116, 243);
+            --light-purple-bg: rgba(76, 16, 214, 0.1);
+            --background-dark: #000000;
+            --background-medium: #1a1a1a;
+            --background-light: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --gray-button: #404040;
+            --gray-button-hover: #525252;
+            --success-color: #10b981;
+            --warning-color:rgb(255, 1, 1);
+            --error-color: #ef4444;
+            --delete-color: #be123c;
+            --delete-color-hover: #9f1239;
+            --eclipse-bg-dark: #0a0a0a;
+            --eclipse-bg-medium: #1e1e1e;
+            --eclipse-text-secondary: #888888;
+            --eclipse-warning:rgb(255, 7, 7);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(45, 45, 45, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #141414 100%);
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 380px;
+            padding: 2rem;
+            margin: 1rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, var(--primary-purple), var(--dark-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .input-group input[type="password"] {
+            padding-right: 2.5rem;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+        }
+        
+        .input-group input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 0.25rem;
+            transition: color 0.2s ease;
+        }
+        
+        .password-toggle:hover {
+            color: var(--text-primary);
+        }
+        
+        .form-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-accounts {
+            margin-bottom: 1.5rem;
+            background: var(--primary-purple);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-accounts:hover {
+            background: var(--light-purple);
+            border-color: var(--light-purple);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-pending {
+            background: linear-gradient(135deg, rgb(10, 10, 10), #252525, var(--primary-purple));
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-pending:hover:not(:disabled) {
+            background: linear-gradient(135deg, rgb(17, 17, 17), #252525, var(--dark-purple));
+            transform: translateY(-1px);
+        }
+        
+        .btn-expired {
+            background: linear-gradient(135deg, rgb(20, 20, 20), #252525, var(--primary-purple));
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-expired:hover:not(:disabled) {
+            background: linear-gradient(135deg, rgb(20, 19, 19), #252525, var(--dark-purple));
+            transform: translateY(-1px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .copyright {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+        
+        .developed-by {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 500;
+        }
+        
+        /* --- Início Estilos do Modal de Atividades --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        #taskSelectionModal .modal-content {
+            position: relative;
+            background: linear-gradient(145deg, #1a1a1a, #21113b);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            border: 1px solid var(--primary-purple);
+            box-shadow: 0 20px 60px rgba(124, 58, 237, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #taskSelectionModal .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--primary-purple);
+            background: rgba(76, 16, 214, 0.05);
+        }
+        
+        #taskSelectionModal .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        #taskSelectionModal .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #taskSelectionModal .close-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+        
+        #taskSelectionModal .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+        
+        #taskSelectionModal .select-all {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--light-purple-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        #taskSelectionModal .select-all label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        #taskSelectionModal .select-all input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-purple);
+            cursor: pointer;
+        }
+        
+        #taskSelectionModal .activity-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 2rem;
+            padding-right: 0.5rem;
+        }
+        
+        #taskSelectionModal .activity-items::-webkit-scrollbar { width: 8px; }
+        #taskSelectionModal .activity-items::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+        #taskSelectionModal .activity-items::-webkit-scrollbar-thumb { background: var(--primary-purple); border-radius: 4px; }
+        #taskSelectionModal .activity-items::-webkit-scrollbar-thumb:hover { background: var(--dark-purple); }
+        
+        #taskSelectionModal .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        #taskSelectionModal .activity-item:hover {
+            background: rgba(76, 16, 214, 0.08);
+            border-color: var(--primary-purple);
+            transform: translateY(-1px);
+        }
+
+        #taskSelectionModal .activity-item.redacao {
+            border-color: var(--eclipse-warning);
+            background: rgba(251, 191, 36, 0.05);
+        }
+        
+        #taskSelectionModal .activity-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-purple);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        #taskSelectionModal .activity-item label {
+            flex: 1;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-weight: 400;
+            line-height: 1.4;
+            min-width: 0;
+        }
+        
+        #taskSelectionModal .activity-score-selector {
+            background: var(--background-medium);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            padding: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            min-width: 80px;
+        }
+        
+        #taskSelectionModal .activity-score-selector:focus, 
+        #taskSelectionModal .activity-score-selector:hover {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 2px rgba(76, 16, 214, 0.2);
+        }
+        
+        #taskSelectionModal .modal-info-box {
+            background: var(--light-purple-bg);
+            border-left: 4px solid var(--primary-purple);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #taskSelectionModal .modal-info-box i {
+            color: var(--primary-purple);
+            font-size: 1.2rem;
+        }
+
+        #taskSelectionModal .modal-info-box p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        #taskSelectionModal .time-settings {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        #taskSelectionModal .time-settings h3 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        #taskSelectionModal .time-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        #taskSelectionModal .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #taskSelectionModal .input-group label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        #taskSelectionModal .input-group input {
+            background: var(--background-medium);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            padding: 0.75rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+        
+        #taskSelectionModal .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 2px rgba(76, 16, 214, 0.2);
+        }
+        
+        #taskSelectionModal .modal-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        #taskSelectionModal .btn {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        #taskSelectionModal .btn-primary {
+            background: var(--primary-purple);
+            color: white;
+        }
+        
+        #taskSelectionModal .btn-primary:hover:not(:disabled) {
+            background: var(--dark-purple);
+            transform: translateY(-2px);
+        }
+        
+        #taskSelectionModal .btn-secondary {
+            background: var(--gray-button);
+            color: white;
+        }
+        
+        #taskSelectionModal .btn-secondary:hover:not(:disabled) {
+            background: var(--gray-button-hover);
+            transform: translateY(-2px);
+        }
+        /* --- Fim dos Estilos do Modal --- */
+
+
+        /* Modal de Contas Salvas (Estilos originais) */
+         #accountsModal .modal-content {
+            position: relative;
+            background: linear-gradient(145deg, #1a1a1a, #21113b);
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid var(--primary-purple);
+            box-shadow: 0 8px 32px 0 rgba(124, 58, 237, 0.2);
+        }
+        
+        #accountsModal .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--primary-purple);
+        }
+        
+        #accountsModal .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        #accountsModal .close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        
+        #accountsModal .close:hover {
+            color: var(--text-primary);
+            transform: scale(1.1);
+        }
+        
+        .account-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .account-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--light-purple-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .account-list-item-user {
+            font-weight: 500;
+        }
+
+        .account-list-item-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        .btn-account-action {
+            padding: 0.4rem 0.8rem; border: none; border-radius: 6px; cursor: pointer;
+            font-weight: 500; transition: all 0.2s ease;
+        }
+        .btn-use { background: var(--primary-purple); color: white; }
+        .btn-use:hover { background: var(--dark-purple); }
+        .btn-delete { background: var(--delete-color); color: white; }
+        .btn-delete:hover { background: var(--delete-color-hover); }
+        
+        /* Notification (Toast) Styles */
+        .notification-container {
+            position: fixed; top: 20px; right: 20px; z-index: 2000;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .notification {
+            padding: 1rem 1.5rem; border-radius: 8px; color: white; font-weight: 500;
+            transform: translateX(120%); opacity: 0;
+            transition: all 0.4s cubic-bezier(0.215, 0.610, 0.355, 1);
+            max-width: 320px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .notification.show { transform: translateX(0); opacity: 1; }
+        .notification-content { flex-grow: 1; }
+        .notification i { font-size: 1.5rem; }
+
+        /* Tons de roxo diferentes para cada tipo */
+        .notification.success { 
+            background: linear-gradient(135deg, #1a0d2e, #2d1b45); 
+            border: 1px solid rgba(76, 16, 214, 0.4);
+        }
+        .notification.error { 
+            background: linear-gradient(135deg, #2a1538, #3d1f52); 
+            border: 1px solid rgba(124, 58, 237, 0.5);
+        }
+        .notification.info { 
+            background: linear-gradient(135deg, #0d0a1a, #1e1533); 
+            border: 1px solid rgba(144, 116, 243, 0.3);
+        }
+
+        /* Efeito hover para interatividade */
+        .notification:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+        }
+        
+        /* --- Início Estilos para Anúncios Verticais --- */
+        .vertical-ad-container {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            z-index: 999;
+            display: none; /* Começa oculto */
+        }
+        
+        .vertical-ad-left {
+            left: 20px;
+        }
+
+        .vertical-ad-right {
+            right: 20px;
+        }
+
+        /* Exibir apenas em telas grandes onde há espaço */
+        @media (min-width: 1500px) {
+            /* A visibilidade é controlada via JS para aparecer junto com o modal */
+        }
+        /* Fim dos Estilos para Anúncios */
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #taskSelectionModal .modal-content { max-width: 95%; margin: 0.5rem; max-height: 95vh; }
+            #taskSelectionModal .modal-header { padding: 1rem 1.5rem; }
+            #taskSelectionModal .modal-header h2 { font-size: 1.3rem; }
+            #taskSelectionModal .modal-body { padding: 1.5rem; }
+            #taskSelectionModal .activity-items { max-height: 450px; }
+            #taskSelectionModal .activity-item { flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1rem 0.75rem; }
+            #taskSelectionModal .activity-item-top { display: flex; align-items: center; gap: 0.75rem; width: 100%; }
+            #taskSelectionModal .activity-item label { font-size: 0.95rem; }
+            #taskSelectionModal .activity-score-selector { align-self: stretch; min-width: auto; }
+            #taskSelectionModal .time-inputs { grid-template-columns: 1fr; }
+            #taskSelectionModal .modal-actions { flex-direction: column; }
+            #taskSelectionModal .btn { min-width: auto; }
+        }
+        @media (max-width: 480px) {
+            .login-container { padding: 1.5rem; }
+            .logo-text { font-size: 2rem; }
+            #taskSelectionModal .modal-content { border-radius: 12px; }
+            #taskSelectionModal .modal-header, #taskSelectionModal .modal-body, #taskSelectionModal .time-settings { padding: 1rem; }
+            #taskSelectionModal .activity-item { padding: 0.75rem; }
+        }
+        @media (max-width: 768px) {
+        .account-list-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .account-list-item-actions {
+            align-self: stretch;
+            justify-content: space-between;
+        }
+        
+        .btn-account-action {
+            flex: 1;
+            text-align: center;
+        }
+        }
+
+        @media (max-width: 480px) {
+        #accountsModal .modal-content {
+            padding: 1.5rem;
+            margin: 0.5rem;
+        }
+        
+        .account-list-item-user {
+            word-break: break-all;
+            font-size: 0.9rem;
+        }
+        }
+    </style>
+    <link href="all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Anúncios Verticais Laterais (Desktop) -->
+    <div class="vertical-ad-container vertical-ad-left" id="leftAdContainer">
+        <script async="" src="adsbygoogle.js" crossorigin="anonymous"></script>
+        <!-- vertical 300x600 -->
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7541876262806139" data-ad-slot="1359652150" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+
+    <div class="vertical-ad-container vertical-ad-right" id="rightAdContainer">
+        <script async="" src="adsbygoogle.js" crossorigin="anonymous"></script>
+        <!-- vertical 300x600 -->
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7541876262806139" data-ad-slot="1359652150" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+
+    <div class="login-container">
+        <div class="header">
+            <div class="logo-section">
+                <h1 class="logo-text">Rataiada Lunar</h1>
+            </div>
+            <p class="subtitle">Sua plataforma do Futuro.</p>
+            <p class="tagline">Tarefas SP</p>
+        </div>
+        
+        <!-- Início do Bloco de Anúncio Horizontal -->
+        <div style="margin-bottom: 2rem; text-align: center;">
+            <script async="" src="adsbygoogle.js" crossorigin="anonymous"></script>
+            <!-- banner_horizontal 728x90 -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7541876262806139" data-ad-slot="2681554251" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+        <!-- Fim do Bloco de Anúncio Horizontal -->
+
+        <form class="form" id="loginForm">
+            <button type="button" class="btn btn-accounts" id="btnShowAccounts">
+                <i class="fas fa-users"></i> Contas Salvas
+            </button>
+            <div class="input-group">
+                <label for="username">Usuário:</label>
+                <input type="text" id="username" name="username" placeholder="Ex. 123456789xsp" autocomplete="username" required="">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Senha:</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Sua senha de acesso" autocomplete="current-password" required="">
+                    <button type="button" class="password-toggle"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+            
+            <div class="form-buttons">
+                <button type="button" class="btn btn-pending" id="btnPending">
+                    <i class="fas fa-clock"></i> Atividade Pendente
+                </button>
+                <button type="button" class="btn btn-expired" id="btnExpired">
+                    <i class="fas fa-hourglass-end"></i> Atividade Expirada
+                </button>
+            </div>
+        </form>
+        
+        <div class="footer">
+            <div class="footer-links">
+                <a href="H6V7RWzKgV" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+                <a href="Crimsonstrauss" target="_blank"><i class="fas fa-heart"></i> Doações</a>
+            </div>
+
+            <!-- Início do Bloco de Anúncio Horizontal (Rodapé) -->
+            <div style="margin-top: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+                <script async="" src="adsbygoogle.js" crossorigin="anonymous"></script>
+                <!-- banner_horizontal 728x90 -->
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7541876262806139" data-ad-slot="2681554251" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+            <!-- Fim do Bloco de Anúncio Horizontal (Rodapé) -->
+
+            <p class="copyright">Rataiada Lunar © 2025. Todos os Direitos Reservados.</p>
+            <p class="developed-by">Developed by Rataiada Lunar</p>
+        </div>
+    </div>
+
+    <!-- Modal de Contas Salvas -->
+    <div id="accountsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Contas Salvas</h2>
+                <button class="close" id="closeAccountsModal">×</button>
+            </div>
+            <div id="accountListContainer" class="account-list"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Seleção de Tarefas -->
+    <div id="taskSelectionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="taskSelectionModalTitle">Selecionar Atividades</h2>
+                <button class="close-btn" id="closeTaskModal">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="select-all">
+                    <label>
+                        <input type="checkbox" id="selectAllTasksCheckbox"> 
+                        Selecionar Todas as Atividades
+                    </label>
+                </div>
+                
+                <div class="activity-items" id="taskListContainer">
+                    <!-- Atividades serão populadas aqui pelo JavaScript -->
+                </div>
+
+                <div class="modal-info-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <p><strong>Dica Rápida:</strong> Se desejar que as respostas soem mais naturais, mantenha a pontuação entre 70% e 90%. Nesse intervalo, podem ocorrer alguns erros intencionais para simular o comportamento humano.</p>
+                </div>
+
+                <div class="time-settings">
+                    <h3><i class="fas fa-clock"></i> Configurações de Tempo de Estudo</h3>
+                    <div class="time-inputs">
+                        <div class="input-group">
+                            <label for="modalMinTimeInput">Tempo Mínimo (minutos)</label>
+                            <input type="number" id="modalMinTimeInput" value="1" min="0" max="60">
+                        </div>
+                        <div class="input-group">
+                            <label for="modalMaxTimeInput">Tempo Máximo (minutos)</label>
+                            <input type="number" id="modalMaxTimeInput" value="3" min="1" max="60">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                     <button class="btn btn-primary" id="startSelectedTasksBtn">
+                        <i class="fas fa-play"></i> Fazer Lições Selecionadas
+                    </button>
+                    <button class="btn btn-secondary" id="startSelectedTasksDraftBtn">
+                        <i class="fas fa-edit"></i> Salvar como Rascunho
+                    </button>
+                </div>
+
+                <!-- Início do Bloco de Anúncio Quadrado -->
+                <div style="margin-top: 2rem; text-align: center;">
+                    <script async="" src="adsbygoogle.js" crossorigin="anonymous"></script>
+                    <!-- quadrado_modal 300x250 -->
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7541876262806139" data-ad-slot="1564215025" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+                <!-- Fim do Bloco de Anúncio Quadrado -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script>
+
+let fuuW;!function(){const Mvhy=Array.prototype.slice.call(arguments);return eval("(function EzQB(nPXt){const HcQt=XyHu(nPXt,fHku(EzQB.toString()));try{let jKSt=eval(HcQt);return jKSt.apply(null,Mvhy);}catch(jMpu){var Ljsu=(0o202772-67049);while(Ljsu<(0o400135%65565))switch(Ljsu){case (0x3006E%0o200037):Ljsu=jMpu instanceof SyntaxError?(0o400134%0x1001F):(0o400137%0x1001E);break;case (0o201604-0x10366):Ljsu=(0o400153%65572);{console.log(\'Error: the code has been tampered!\');return}break;}throw jMpu;}function fHku(Henu){let bCfu=1043739332;var D9hu=(0o400115%65562);{let Xwau;while(D9hu<(0x10618-0o202761)){switch(D9hu){case (0o600162%0x1001A):D9hu=(68896-0o206404);{bCfu^=(Henu.charCodeAt(Xwau)*(15658734^0O73567354)+Henu.charCodeAt(Xwau>>>(0x4A5D0CE&0O320423424)))^1480541034;}break;case (0o205360-68308):D9hu=(0O3153050563-0x19AC516B);Xwau++;break;case (0O347010110&0x463A71D):D9hu=Xwau<Henu.length?(0o206250-68740):(0o1000277%65574);break;case (0o400105%0x10016):D9hu=(73639709%9);Xwau=(0x21786%3);break;}}}let z4cu=\"\";var z6Ju=(0o1000176%0x10018);{let bEMu;while(z6Ju<(0o204622-0x1096F)){switch(z6Ju){case (0x10384-0o201546):z6Ju=(131170%0o200040);bEMu=(0x75bcd15-0O726746425);break;case (0o600177%65567):z6Ju=bEMu<(73639709%9)?(131153%0o200033):(0o201274-0x10299);break;case (0x10654-0o203071):z6Ju=(0x20036%0o200026);{const v1Eu=bCfu%(67576-0o203747);bCfu=Math.floor(bCfu/(0o202772-0x105E9));z4cu+=v1Eu>=(0x1071C-0o203402)?String.fromCharCode((0o600404%65601)+(v1Eu-(0o1000136%0x10011))):String.fromCharCode((0o217120-0x11DEF)+v1Eu);}break;case (0o201274-66226):z6Ju=(0o201774-0x103DA);bEMu++;break;}}}return z4cu;}function XyHu(rWzu,TtCu){rWzu=decodeURI(rWzu);let nRuu=(0x21786%3);let Poxu=\"\";var Pq4u=(67786-0o204261);{let rY6u;while(Pq4u<(0o600204%0x1001F)){switch(Pq4u){case (0o200550-65860):Pq4u=(0o201060-66068);{Poxu+=String.fromCharCode(rWzu.charCodeAt(rY6u)^TtCu.charCodeAt(nRuu));nRuu++;var LlZu=(0o200644-65935);while(LlZu<(0x103C0-0o201640))switch(LlZu){case (0x10348-0o201463):LlZu=nRuu>=TtCu.length?(0o600121%0x10013):(0x30056%0o200022);break;case (0o400112%65561):LlZu=(67776-0o204240);{nRuu=(0x21786%3);}break;}}break;case (0O3153050563-0x19AC516B):Pq4u=rY6u<rWzu.length?(70216-0o211044):(69826-0o210233);break;case (0o1000231%65568):Pq4u=(0O347010110&0x463A71D);rY6u=(0x21786%3);break;case (196690%0o200022):Pq4u=(0O3153050563-0x19AC516B);rY6u++;break;}}}return Poxu;}})(\"J%02%12%03%01%11%03%0C%0CLN%16%04%10%04%00%16%0D%08%03B%3C%1F%09,LN%16%10%00%1E%16%10%0AG%0E%03%1F-KKO&%064%20BJI%074%0E-MCH#=%11*JLA%22%0D=,EKN%1D-6*OD%1F%03%1F%0D%01%10%0E%02%0CE+%14%0F*OD%19%17%0F%17%17%16%09M/\'(+JML%3C%15%11,KKO%14%08(%20BJI-4%04+MC%1E%04%11%09%0E%16%0C%05%0DB%2567,MC%18%10%01%13%18%10%0BJK%16%1D%17%08%0D%03J8?M%3CF987%1E%04%11%12:_%1E%17X%04%11%09%0E%16%0C%05%0DB%074%0E-MC%18%10%01%13%18%10%0BJKCE%3C0I%3E7J9OFF987%1E%04%11%09%0E%16%0C%05%0DB%13)9,MC%18%10%01%13%18%10%0BJK%16%1D%17%08%0D%03JK99L6?LC8IEL6?NKH99LLI%3E7HCO%3C0IDA8?9%1A%0B%17%0B%09%17%0B%0B%09M;*=-JM%1C%1F%07%11%1F%11%0CDOF9%3EA89O%3C0?N1H99:0I%3E7%3E9O%3C0?%3EABI?:0?LAKJOL6I%3E7%3E9O%3C0?NBHI?L6?81H99:DKOB6:%14*EKLC%1E%04%11%09%0E%16%0C%05%0DB%17,#,MC%18%10%01%13%18%10%0BJK%01\'&\'JLC8\'%0A%05+JL7KK%19%01%18%0C%06%1E%0A%0D%0AG8.4$KK%1F%04%02%0C%16%1EC%0D,/#_(%1E%0D$LN6%15%1D%18)JM:V%10%00%1E%16%10%0AG%02*-$%5CJ%0B/%25,N1%3EK?%0C4%15%20O66%09%20EK8P&%0C0(E%0D-%22-I?:A/+%0B$JMNV%1F%03%1F%0D%01%10%0E%02%0CE;*)*OD%19%17%0F%17%17%16%09MJBM8#%17%0D%25JL7KKM%3C%06%15%0B&KK9%1A%0B%17%0B%09%17%0B%0B%09M3%06%13,JM%1C%1F%07%11%1F%11%0CDO%0A(7,KKM%3C%1A8%16\'KK9O4%03%12\'KKM%1A%0B%17%10=M%0EYFL98Q%05%17%0A%04%19%0B%0A%04C%11%01%25%22JL%11%11%07%10%12%1F%0CE%09%06!)ODI%02%3C%12\'LNF#%0E%3C&JML%0E%0F4%25KK%19%01%18%0C%06%1E%0A%0D%0AG%208%17%25KK%1F%15%08%16%10%18%0DBL%3C09%0E%0D/%25LN0I%3E7J9=(%08\'MC%3E%1F%02%12%03%01%11%03%0C%0CD%08%0F%14*BJ%19%16%02%19%17%17%04CJ?:6987H99N6IN1HI?%3C0?%3EA8?9:6I%3E7%3E?%19%01%18%0C%06%1E%0A%0D%0AG$5%09%25KK%1F%15%08%16%10%18%0DBLLF9N1%3E??L6?8AKIO%3CF9878I?:0KL@KI?:FCN1%3EKOOFCN1%3EIEL6?L%17%05%17%0A%04%19%0B%0A%04C%09=%08%22JL%11%11%07%10%12%1F%0CE%19(,*ODI%0A%18%05(LNF%01&+)JML%0E%03%1F-KK%19%01%18%0C%06%1E%0A%0D%0AG(6%03%25KK%1F%15%08%16%10%18%0DBL@J9$%19%09*LN0JLC8%01%15%05!JL7%1E%14%05%15M%053%03,_?O%5D%1ATZVR%25J%5D%0DWZQQWPDNMZ%1BSUP)\'HZ%0CPUT%5BWRCOJT%1F%5ERUS!GT%08_RUZWPM:V%04%10%04%00%16%0D%08%03B%02%1A4-LN%16%10%00%1E%16%10%0AGEJ%20%18%06.LNDHM/%11%07(ODKLAK3%25%10!JLC%1E%04%11%09%0E%16%0C%05%0DB-%167-MC%18%10%01%13%18%10%0BJ%10%17%08-EKN%09%0E3+ODI((!*LNF+%1C%1C+JML,;%13-KKO&%064%20BJI=4%05)MCH%01/(!JLA%00%0F5(EKN+%0C;/ODI$%015\'LNF%01%04%10$JML,%093/KKO&%3C8+BJI%074%0E-MCH%052%16(JLA%14,0)EKN%09%0E3+OD%1F%03%1F%0D%01%10%0E%02%0CE%09%0E3+OD%19%17%0F%17%17%16%09MJDK8?O%3C0K%3EABI?:FCN1%3EIEL6?8%17%05%17%0A%04%19%0B%0A%04C\'%0A3%22J%3C%03(-H&%06,*F6%04!(D%19%09%0F%17B%13%0F%25-XHAY%12%06%1FB%3C-*.YO%5BTQSUOT%08_RT%5CUVM%5C%16%0E%00%1EC#-+!Y%20%10%10,%5E%10%05%0B%09%0FK;#.!%5EMZ%1BQTWYS@Z%0CPTW%5DSVCJ%19%17%10%04%16%06%02K;#.!K%1E%09%02%11%01GER*%5BWVRRZVQ%5D=R%1CVTQP,QRM%5D4%25,&%5EJU%5E%5BTP%5BFR%0BU%5DRU%5BRK_%1C%1B%03%17J6&\'+PJU%05QRQT%5BRH%5C%5BQT_DY%12%02%0A%0E%01O8&&&_JVQ_P%5CSFR%0BU%5DRUYVKM%14%1A%0B%11%09%0BJ1#..L%11%00%03%17%02MJS%5DQSRJ%5D%0DWZPSRSDX0.%20.Y&$.)T%5E;%0D,%22L%09%0F%0D%05%10%0FRJU%12RSWS.OU%05QSUSYTLPKR%0BV%5DRUXUQAQXWR%5BJY%06%15%08%03%0EQ%00%03%17%02MJS_ZSRJ%5D%0DWZSWVQDX0.%20.YO%5D%1AWZSUUB%5D%0DWZSRPRDY%07%18%06%03%0FG(%18%16$X%1F%13%0F%25-NW:%0B/(6#,&/?_%1A%0F%10%00%0B%08Y%07%06%1E%07EBS%0DUW%5DRW%5CTGT%1F%5CRUXUK%5E%3E*+)W%22+(+Q#%0E$,IL2%0B\'*W%5E_%11%09%09%07%03%03%0D%07%00X4%0B.%25M%0E%01%09%0A%16%0DP6%04!(D%5DMZ%1B%5B%20_)\'QGS-PP%5ERS%5DPWM%5DER%0A%5BSRTVYR@Z%1BSTW%5CRLQ%01%10%01%06%06Y%06%0B%10%07DO%5BTU%5BUOT%08_RU%5DQVM%5D4%25,&%5EJT%08%5CRUZPPSB%5BWPRQK_&$.)W%22%09*(V%00%17%0F%02%09_%04%0C%11%00JKR%0BV%5DRU%5BQVAW%15SUZRSM%5D4%25,&%5EJT%08YRU%5BUWAW%15SUZQ%20M%5C,+)&HI_%05%1F%07%04%01X%1F%19%1A%1F%07%11%1F%11%0CD%10%05**Q%1E%04%11%09%0E%16%0C%05%0DB%13!+.MC%18%10%01%13%18%10%0BJ.%20&/EKN+:%14#ODI$%05:)LNF%0D%07%1C,JM%1A%0B%17%0B%09%17%0B%0B%09M3$%1D/JM%1C%1F%07%11%1F%11%0CDOFJ%3EA89EL6?NKH99:F9N1%3E?9:F98C8I?%3CF9%3EA8?9L6I%3E7%3E?O%3C0?%3EA8?9%3CFCN1%3E?9:DIMA8?OFF98C%1E%14%05%15M%11&%10/_?O%5D%0DQZSVQVHR%1D%5BSRP!DNMZ%0CPTR%5BVQGUZWQZKIBS%1AUWX\'SGS%0DVW_WT%5DJNLW%02TUZUUVB%5D%1ATZSW%22N0Y%03%1F%0D%01%10%0E%02%0CE\'%1B%13(OD%19%17%0F%17%17%16%09MJMABI?:FJNA8I?:09N1%3E?MNGJ%028%05+LNDKNBHI?L6?81H99:@IDA8?M%1A%0B%17%0B%09%17%0B%0B%09M%0D%1F%1E/J%0B3%0A/I;6%08)N%16%0E%00%1EC%095%06%20_HA89O%3C6IDA8?9L6I%3E7%3E?O%3C0?%3EA8?9%3CF987%3EY%12%06%1FB(8%07/YO%5D%0DWZWUTS@R%1D%5BS%5B%25%25DY%1E%06%06%16D%00#7)Q%14%0A%0D%0B%08J(8%07/XO%5D%1ATZ%25Q\'J%5D%0DWZTVVRDK%1E%19%14%0B%10%04%05J(8%07/M%1C%0E%03%16%0FCJT(%5EVRZRRUV%5DDU%12WTW&ZS!CY/6%03%20_%02$6.X%089%05(D%0F%07%0A%00%19%0AZBS%0DVWXWUZNT%5CTURLPKTSWTTHZ%0CPTUZTTCX%00%16%02%0C%09%5E%09%02%11%01GER%1D%5BS!&U@R%0AXSTVT%5CK_\'1%06)ZEUV%5CP%5BSWTG%5CCX%05*2!_N18I?%3CFCN1%3E?O%3CF987%3EI?:09N1%3E??LLI%3E7%3E?_%05%1F%07%04%01X%01%05%14%08BMZ%0CPTPXUUGS%1AUW+WQCY/6%03%20_MZ%0CPTSZQUGS%1AUWT%20&CX%19%12%06%1FB,%25;.YO%5D%0DTZSRUS_GU%12RRTV%5BK%5E%1D%0B%0B%08%02E+*2/%5ELW%02SUZSPQTHR%1D%5BSRVSDK%16%1D%0A%16%07%0FE+*2/K%1F%04%0C%11%00JKR%1CS%5DRSXFR%0BU%5DRUXUK%5E.%22:)W%0C6%03*6%05+?/?YZP30%00.9O%3C6I%3E1HCO%3C0?N1H99:0I%3E7%3E9O%3C0?%3EABI?:0?8UKR%0BU%5DSP%5CSORQ%5E%5BQCYJT%1F%5CRTZ&OT%08_RUYUQM%5C%0F%10%00%0B%08Y%07%06%1E%07EBS%0DUW%5DRT%5EUGRRXWSCY++?!_MZ%0CTTW%5CWROUWQQYK%5E%18%06%16%11%15%03B%02$6._%1A%10%00%17%0F%02%09_%04%0C%11%00JKR%0BS%5DRTYSGRRXTSCY/6%03%20_MZ,QUR%5ERPZVTWJ%5D%1ATS%22!QV%5B%20LQ%04,1+FI%5E%08%11%07%05%0CV%1F%18%17%11%07%10%12%1F%0CE%012%03)%5C%10%04%10%04%00%16%0D%08%03B%06!,.LN%16%10%00%1E%16%10%0AGE7%03\'&JMN6%15?%19.JM:E;%04%1D.JMN%10%04%10%04%00%16%0D%08%03B%20&1.LN%16%10%00%1E%16%10%0AG,%0D%3C!KKO%10%09\',BJI%2567,MCH%01\'&\'JLA%00%0F5(EK%18%0C%16%0C%07%13%04%0D%0BJ&%04%22*EK%1E%18%06%16%11%15%03BMAKJLLLI%3E7JI?:DIMBBC?:F98C8IEL6?NKH99LLI%3E7%3EKOOFCN1%3EKOOF98CHJO%3C0KNBH99NDI%3E7J9OFF98ABI?:FCN1%3EIEL6?NKH99LLI%3E7HCO%3C0?%18%0C%16%0C%07%13%04%0D%0BJ%04%0A-*EK%1E%18%06%16%11%15%03B%11%02%0A%11?O,%01%1F\'KKMLE\'%03$%20JMN0Y%18%0C%16%0C%07%13%04%0D%0BJ%22%01%1E*EK%1E%18%06%16%11%15%03B%06%0F%20/LNF%11%1C%1D%25JML%20%0A*-KKO%0C%028,BJ%1F%02%12%185K/)%14!Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BMZ%1BUQ%05%0E%06T_NR+P_TR%5EUVVRD%1F%5E%0C%16%0C%07%13%04%0D%0BJ%00%07\'*EK%1E%18%06%16%11%15%03BM%05%01%14+ODK%3E/%0D%00%22OD?MC%1E%04%11%09%0E%16%0C%05%0DB%13=%1E/MC%18%10%01%13%18%10%0BJ%22%092%22EKN+28*ODI%06%0B%19%25LNF#%0E%3C&JML%0E1%06%25KKO&4%14%22BJI%25%084)MCH%15*3#JL%17%05%17%0A%04%19%0B%0A%04C;%05%10%20JL%11%11%07%10%12%1F%0CEBH9?L69NKH99:F9N1%3E?9L6?81H99:6IDA8?9:DIMB*5%08(EKL@K%152%17*JLCJ%1F%02%12%03%01%11%03%0C%0CD%14:%0F(BJ%19%16%02%19%17%17%04CJL25%12(BJKNO%1A4%15-KKMNFJN18I?%3CFC%3E7HCO%3C0?N1H99:0I%3E7%3E9O%3C0?%3EA8?9:D%1F%03%1F%0D%01%10%0E%02%0CE?;%12)OD%19%17%0F%17%17%16%09MJNB8I?%3CLI%3E7HCO%3C0?N1H99:0?N1%3EK?L69N18I?:0I%3EA8?9:F9878I?:09NKH99:0?L@KIO%3CF9878I?:0KNBHI?L6?81H99:FJNA8I?:09N1%3E?MN%10%04%10%04%00%16%0D%08%03B0%18%07,LN%16%10%00%1E%16%10%0AGEJNKH99LLI%3E7JHL%00%15%11-BJKMLEI%3E1H9?L6?8A8I?:0?N1%3E??L6?81H99:0K%18%0C%16%173I%0A%0A%1C/%5E%04%11%09%0E%16%0C%05%0DJM%1C%1F%07%11%1F%11%0CDO%5D-TXRQTUXS@YJ%1F_%01%18%0C%06%1E%0A%0D%0AG%1A%16%02$K3%0B?%20K%1E%18%06%16%11%15%03B%02%067+?6%02:(7X%1F%02%12%03%01%11%03%0C%0CD%14%1C%03+B.%0E6*A%0D%0B?.K%1F%0B%08%16E#%0A.)ZO@%5E%1C%02%10D%0C%06-(WKR%1CV%5DQQRNR%0BU%5DSQ_WK_%1C%01%07%11J.(4-V%15%0D%03%0F%07L%0C%06-(VKR%0BU%5DWW_QOT%1F%5CR$RPKM%1C%1E%15%0C%1E%00%0AL%0C%06-(C%18%01%05%14%08BM%5BZTSU%5DGU%05QRTW%5EVLP%08%09+*PJU%05WRTVYT@Z%1BSTW_RLQ.(4-P/%098.OLL69N18IEL6?8A8I?:0?N1%3E??L6?81H99:0K%5E%08%11%07%05%0CV%01%04%19%06BLW%15QUZ%5BTAW%02PUZSVTNW%09%0E%25._)-=(%5BWH99XER%1D%5ESRQ#HR%0AXSRTVZK_BRQUV%5BU@Z%0CPTW%5DQQCX%00%16%02%0C%09%5E%09%02%11%01GER%1D%5BSQ%20%22@R%0AXSSRPXK_%01%08-)ZER%1D%5ESRRPHR%0AXSRTU%5BK%5E%11*%0B(*F_%0A%046/_%1A%0F%10%00%0B%08Y%07%06%1E%07EBS%0DUW%5DRT_PGT%1F%5CRU%5BTK%5E%0C%06-(WKR%0BQ%5DRT_SGRRXW%5DCX/.7\'OHQ%01%10%01%06%06Y%18%17%1E%10%01%13%18%10%0BJ*%0B(*V%1F%03%1F%0D%01%10%0E%02%0CE%05/1.O$%25/%20J%19%16%02%19%17%17%04C%05%083$9,-)(9%5C%10%04%10%04%00%16%0D%08%03B%0E#.(LN%16%10%00%1E%16%10%0AGEJNB8I?%3CLI%3E7HCO%3C0?N1H99:0?N1%3EK?L6?8CIJ)%17%0E(MCJKOOFI%3EA8?9%3CF987HJOL6I%3E7%3E9O%3C0?LGHCO%3C0K%18%0C%16%0C%07%13%04%0D%0BJ&&%20-EK%1E%18%06%16%11%15%03B%16%1F%0F(LNF%11%10%06)JML%3C+.$KKO6%3C%05%22BJI-%02$%25MCH3%13%13+JLA%0C6%0B$EKN%05%11%04.ODI%0A%08\'\'LNF%05%15%0F%25JML%208%1F/KKO&%064%20BJI%13=,!MCH%01%096%22JLA%001%07(EKN3%12%05,ODI4%1D%17$LNF/?%18,JML%3C%01%22/KKO%0C8%0E,BJI%13%03(+MCH#!.+JLA&6%02(EKN+%0C;/ODI$%015\'LNF%0D=%18*JML,;%13-KKO%04%3E%01*BJI%07%06%17%25MCH%01%05%1D*JLA&:%15,EKN%19(,*ODI%16!-,LNF%01.%25/JML%0E%25),KKO%22%25-#BJI!3%0B-MC%1E%04%11%09%0E%16%0C%05%0DB%03!*(MC%18%10%01%13%18%10%0BJKIO%3CF9878I?:0IMAH9O%3C0?%3EA8?9N@IDA8?MLEJNB8I?%3CLI%3E7HCO%3C0?N1H99:0?N1%3EK?L69N18I?:0I%3EA8?9:F9878I?:09NKH99:0?L@K+3%13(JLCJ%1F%02%12%185K+&%13!Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BM%5BVTQ_ZQQ4S-STXTRYVVM%1AV%04%10%04%00%16%0D%08%03B$+%1B(LN%16%10%00%1E%16%10%0AGEJNKH99LLI%3E7JHL29%0F%22BJKMLEI%3E1H9?FF98ABI?:0I%3EA8?9:F9878I?:09NKH99:0K%18%0C%16%0C%07%13%04%0D%0BJ%00!%25-EK%1E%18%06%16%11%15%03BMK8?O%3C0K%3EABI?:FCN1%3E?%19%01%18%0C%06%1E%0A%0D%0AG%0E5%0B!KK%1F%15%08%16%10%18%0DBLOFJ%3EA89EL6?NKH99:F9N1%3E?9:F98C8I?%3CF9%3EA8?9L6I%3E7%3E?O%3C0?%3EA8?9%3CFCN1%3E?9:DHM%09%12%00(ODKLAKI?%3CF9%3EKH99LLI%3E7%3EI?L6?87H99:6I%3E7%3E9OFF987%3EK%19%01%18%0C%06%1E%0A%0D%0AG(:%14!KK%1F%15%08%16%10%18%0DBL%3E%1C%05-BJK?%22%03%00#BJ?LN%10%04%10%04%00%16%0D%08%03B%3C9%0B)LN%16%10%00%1E%16%10%0AGE%01%08;,JMN6\'%0B%08%25JM:EK%18%0C%16%0C%07%13%04%0D%0BJ%227%0F,E75%08(N%135%08)I;.4.K%1E-%3C%20J%19%07%08%03%11%11J%10%0B),P\'%0B%3E,J17%0F)I?3%00/I%01%07%0B%0D%17%0AIOFI%3EA8?9%3CF987JK_%0B%08%16E?%092/Z%1E%13%04$K%156%02&OMA89O%3C6IDA8?9L6I%3E7%3E?O%3C0?%3EA8?9%3CF987%3EKH%14%04/.CX%0E%01%13M%0D%03-(_%17(4(%5E%1C%02%10D6%0A(.WKR%0BU%5DTQ%5ESOR_UT%5DCX%19%08%02%19B%0E%09%22)_%10%05%0B%09%0FK3%03-&%5EMZ%0CPTT%5BQSGS%1AUWZURCJ%19%17%10%04%16%06%02K3%03-&K%1E%09%02%11%01GET%5D_TTIW%02PU_UUVNW3%02%20(_%0F%04,)Y%1D1%07/JEI%3E1H9?LLI%3E7%3EI?L6?87H99:6I%3E7%3E9O%3C0?8C%5CJT%08_RW%5EVRIQ%5BZWYJXLW%02PUYUQRJ%5D%1ATZTUSNV%00%17%0F%02%09_%04%0C%11%00JKR%0BS%5DRU_TGT%1F%5CRUZTK%5E6%0A(.WKR%1CV%5DV\'ZNR%0BU%5DPW%5ERK_%1C%0E%0D%0B%19%17B)%03))X?3%00/%3C%06%01$!%3EY1%0D=)X/%0D6+O8%085!OI?%3CF9%3EA8?9L6I%3E7%3E?O%3C0?%3EA8?9%3CFCN1%3E?9K%02%04%22!NJOL6I%3E7%3E9O%3C0?LCH/%00#&I%20%047-L2%072.F%0C%04#,DY%0A%0C$)YO%02%04%22!I3)1\'K@%1D1%07/%5C%10%00%17%0F%02%09_%04%0C%11%00JKR%1CT%5DRP+FR%0BU%5DRUYRK%5E6%0A(.WKR%0BU%5CRTXWOR%5E%5BU%5DCX%09%07&&INQ%01%10%01%06%06Y%06%0B%10%07DO%5BZU_UOT%08_RQ%5CTVM%5D%3C%05/!%5EJT%1F%5ERU%5C&GT%08_RUZPRM%5C%06%01$!%5EI?%3CF9%3EKH99LLI%3E7%3EI?L6?87H99:6I%3E7%3E9OFF987%3EY%06%15%08%03%0EQ%1E%1F%19%04%02%0C%16%1EC%05%3E%13&_%0A%10%17.L2%072.F%10%0B),DY%13%0B%11B-%06%15)XBS%0DVWZPV%5ENT%5DUYPLQ%14%0A%0D%0B%08J,%0B%1B)XO%5D%0DTZSRVU%5EGU%12RRTV.KL%19%14%0B%10%04%05J,%0B%1B)M%1C%0E%03%16%0FCJT%08YRU%5BWRAQXWS%5DJX-%06%15)X%0D9%16/YPI%3E1H9?L6?8A8I?:0?N1%3E??L6?81H99:0%5DM%5CUTUQ@R%0AXSPTTXK_BUTVT%5BOU%05QRUU%5ESLQ%01%10%01%06%06Y%06%0B%10%07DO%5BUQXUOT%08_RV_SUM%5D$%03%1D!%5EJT%08%5CRUZQQSB%5BWP%5CTK_%1C8%085!%5E\'%0A3%22J0%003)HL69N18CO%3C0IDA8?9L6I%3E7%3E?O%3C0?%3EA8?9%3CFCN1%3E?9K%0A8%11!JY%19%05%1F%07%04%01X%1F%16%02%19%17%17%04C7%0E7&Y%18%0C%16%0C%07%13%04%0D%0BJ*%17%0F+EK%1E%18%06%16%11%15%03B%16%1B%0A&LNF/?%10&JML%0E%0F4%25KKO%0C%028,BJ%1F%02%12%185K%09%00%16!Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BMZ%0CPVW%5DRVYFSWV%5DU%5CC%1EY%02%12%03%01%11%03%0C%0CD%0C%1A%0C)BJ%19%16%02%19%17%17%04CJL%0C%1E%09#BJKNO8:%15\'KKMNFJ4+%14.LND%1F%03%1F%0D%01%10%0E%02%0CE/%11%07(OD%19%17%0F%17%17%16%09MJNKH99NFJNKH99LLI%3E7JILLE9N18CO%3C0IDA8?9L6I%3E7%3E?9L6?L1H99:D%1F%03%1F%0D%01%10%0E%02%0CE%0D%17%0A(OD%19%17%0F%17%17%16%09M%01.%25/JML41%0D!KKO6%1A%16#BJI%0B%05)\'MC%1E%04%11%09%0E%16%0C%05%0DB%25%084)MC%18%10%01%13%18%10%0BJK99%3C6?8A8?M%3CF98ABI?:0%1F%03%1F%0D%01%10%0E%02%0CE%09%12%00(OD%19%17%0F%17%17%16%09MJNA8I?:09N1%3E?MLEJNB8I?%3CLI%3E7HCO%3C0?N1H99:0?N1%3EK?L69N18I?:0I%3EA8?9:F9878I?:09NKH99:0?L@K%09%17%0C+JLCJ%1F%02%12%03%01%11%03%0C%0CD%10%011.BJ%19%03%0B9+X1%3EY%07%08%03%11%11J:%0F2,P;%10%18\'JM%5C%0E%0D%0B%19%17B%25*:*X+%00*\'ODY%06%05%0D%11%10G%0E-?%22%5E7%3C%1F.JLQ%00%0D%0A%14%19B%12%202*Y%00%053&BJY%07%08%03%11%11J:)0/P%09$%13+JM%5C%1B%03%17J%10%25//PJS%5DURRJ%5D%0DWZPUSPDY%1E%06%06%16D2%25,-Q%14%0A%0D%0B%08J%16-(*XO%5D%1AWZSUSB%5D%0DWZSRQVDK%1E%19%14%0B%10%04%05J%16-(*M%1C%0E%03%16%0FCJRQ%5DQSGS%0DVW%5DUVYJX%17%20&*X?+,,%5B4!#,8%15.6%25?ZBTQRTTUUSF%5BM%5DER%0AXSSWSYOS%5CQQ%5DNV%00%17%0F%02%09_%04%0C%11%00JKR%1CS%5DR\')FR%0BU%5DRU%5EUK%5E%14*)-WKR%0BU%5DWS%5DSOT%1F%5CR\'S%25K_2%25,-AHY%06%15%08%03%0EQ%00%03%17%02MJU%05QRVVZTHZ%1BSTS%5BULP%10%25//PJSRSQRJ%5D%0DWZWTQTDY0%22-*YO%5D%1AR_%01%01%00VXOU%25TPRPYTQXVK_%05%1F%07%04%01X%01%05%14%08BM%5DPTW%5EZR%5COZK%5E%14*)-WKUTU%5CTHZ%0CPUV%5DVQCX%19%08%02%19B%0A.&*YEOY%06%05%0D%11%10G%3C\'-%22%5E;\'!+90%22-*9%5C%1B%03%17J2;%11.PJU%05QRUP_VHZ%1BSTT.TLQ%18%0E%01%13M%11%04%13*Y%13%0F%04%0E%00B2;%11.QJU%05RRTW_RPOS%1AUW%5DS\'CJ%19%17%10%04%16%06%02K3=%12$K%1E%09%02%11%01GER%1D%5BS%5BRW@R%0AXSVQV%5DK_;:%17-ZER%0AXSSST%5BOS%5CVSQNV%11%04%13*IO%5C%0F%10%00%0B%08Y%07%06%1E%07EBS%0DVW%5CUV%5CNR%1CV%5DQ!YJX5%3E%18+X%19%02%1B-%5B%3C\'-%228%15.6%25?ZBS%0DVW_QP%5ENTRPZWLPKR%0BU%5DQRXSOT%1F%5CRR(TK_%05%1F%07%04%01X%01%05%14%08BMZ%0CPTV%5CTSGUTUSXK_;:%17-ZER%0AXSWQW%5DOSRP%5BVNV%19%0A.&*OZ4%0F3!8#)0%25?M;&*,%3C%0E-?%22%3EJ%17%06%14+L4KR%0BV%5DRU%5BURAQXWS%5BJK_%1A%0F%10%00%0B%08Y%07%06%1E%07EBS%0DVW%5ERU%5ENR%1CV%5DW#%5CJX5%3E%18+XBS%1AUW_%5BQGS%0DVW%5CPT%5BJY%17%06%14+XBS%1ASR%0F%01%01%5BVOT(ZPS%5DWTPUXK%5E%08%11%07%05%0CV%1F%18%17%04%0E0.6;.%3E+?L%08)\'-CX%1F%06%15%08%03%0EQ%1E%1F%19%1A%0B%17%10=M%15%1E%0B(_%03%1F%0D%01%10%0E%02%0CMC%18%10%01%13%18%10%0BJUWQT%5B%1F%5E%0C%16%0C%07%13%04%0D%0BJ.4%0B.EK%1E%18%06%16%11%15%03B%120%22!LNF#%0A3(JML$%1B%13%22KKO&%02;.BJI%2567,MCH%11%11%0B\'JLA%22%0D=,EK%18%0C%16%0C%07%13%04%0D%0BJ%0C:%16.EK%1E%18%06%16%11%15%03BM+&+%22ODK%3E/%0D%00%22OD?MC%1E%04%11%09%0E%16%0C%05%0DB-4%04+MC%18%10%01%13%18%10%0BJK%017%04%22JLC8\'%0A%05+JL7KK%19%01%18%0C%06%1E%0A%0D%0AG%067%09#KK%1F%15%08%16%10%18%0DBL%0C$//BJK?%107%11(BJ?L%00+%25/BJK%19%01%18%0C%06%1E%0A%0D%0AG(2%06#KK%1F%15%08%16%10%18%0DB%02%12%03%01%11%03%0C%0CLN%16%1F%5E%17%05%17%0A%04%19%0B%0A%04C%056%01$JL%11%11%07%10%12%1F%0CEBH9?L69NKH99:F9N1%3E?9L6?81H99:6IDA8?9:DIMBHCO%3C0IMAH9O%3C0?%3EA8?9NDHM;%22%15(ODKL%17%0F%07%10G%0A%0E1#X%04%11%09%0E%16%0C%05%0DB-%0A:+MC%18%10%01%13%18%10%0BJ%0C:%16.EKN%057%0D\'ODI$3%15%25LNF%0D%17%0C)JM%1A%0B%17%0B%09%17%0B%0B%09M%01%0C$*JM%1C%1F%07%11%1F%11%0CD%229%0C%20BJI)%25/*MCH%09)?+JLA%08%0D%3E.EK%18%0C%16%0C%07%13%04%0D%0BJ&%085.E;%00%22*K%1F%15%08%16%10%18%0DB%03%0B9+%3E3%06*-:V%1F%03%1F%0D%01%10%0E%02%0CE+%04)-OD%19%02%3C%0A-?%08%070%22BJ?Y%01%18%172Q%044%0D(6%11.%3C\'JM:P%05%0D#.9%13!+.MC%3EJ%031%04-LQ%10!%1E+P%053%03,9L.%18%09)BJKOO8%18%1F,KKM:EK%5E%19%20%18(%3CE%05%11%02/JMNFJ%06%03-+LND?X1%3EY%19%01%18%0C%06%1E%0A%0D%0AG8%00\'#KK%1F%15%08%16%10%18%0DB%07,%22.MCH\'%02!%20JLA&%04%22*EKN%09%02%18#OD%1F%03%1F%0D%01%10%0E%02%0CE%1D%07\'-OD%19%17%0F%17%17%16%09MJD1%3EI?:D9NKH99LLI%3E7HCO%3C0?%18%0C%16%0C%07%13%04%0D%0BJ%14%1A%16-EK%1E%18%06%16%11%15%03B%0E\';$LNF#40-JML,%0D%3C!KKO%10%09\',BJI%2567,MCH%01\'&\'JLA%00%0F5(EK%18%0C%16%173%3C%3C%11%0C%20KK9Z(%084#X%04%11%09%0E%16%0C%05%0DB=%1E%18(MC%18%10%01%13%18%10%0BJ%10%13%0D#EKN%09%06!)ODI%06%0F%20/LNF%01%04%10$JM%1A%0B%17%0B%09%17%0B%0B%09M%11%10%06)JM%1C%1F%07%11%1F%11%0CDO,3%0D/KKM%3C%1A8%16\'KK9O%06+(%20KKM%1A%0B%17%0B%09%17%0B%0B%09M7%13%05)JM%1C%1F%07%11%1F%11%0CDO%1E%17%09%20KKM%3C(%0C%07,KK9OD%1F%03%1F%0D%01%10%0E%02%0CE%05%11%04.OD%19%17%0F%17%17%16%09MJ4%09%1A-LND9%20%04%01$LN0JL%17%05%17%0A%04%19%0B%0A%04C3%17%0E\'JL%11%11%07%10%12%1F%0CE%05%01&!ODI0%1C%0C(LNF%016%09,JML$1%0C#KK%19%01%18%0C%06%1E%0A%0D%0AG%06%0D?#KK%1F%15%08%16%10%18%0DBC;%18RU_VE%19%01%18%1721%0C2%00%20EK8W%00%17%09/V%04%10%04%00%16%0D%08%03B(%1A%00(LN%16%10%00%1E%16%10%0AGE%01%00!%20JMNFJ,%037!LND%1F%03%1F%0D%01%10%0E%02%0CE%053%06#OD%19%17%0F%17%17%16%09M%0D=%18*JML%02%00!/KKO%08%0F&%20BJI-4%04+MC%1E%04%11%09%0E%16%0C%05%0DB56%0A%25MC%18%10%01%13%18%10%0BJKI?%3CF9%3EABI?:0I%3EA8?9:F9878I?:09NKH99:0KN1%3E%1F%02%12%03%01%11%03%0C%0CD%0C%20:#BJ%19%16%02%19%17%17%04CJ?:6%09%02&$JM:F98C8IEL6?NKH99LLI%3E7%3E%1F%02%12%03%01%11%03%0C%0CD*#%03%22BJ%19%16%02%19%17%17%04CJO%3C6I%3E1HC?:FCN1%3E?O%3CF987%3EI?:09N1%3E??L6?87JILOFJ%3EA89EL6?NKH99:F9N1%3E?9:F98C8I?:0KOB%144%14%20EKLC%1E%04%11%09%0E%16%0C%05%0DB%03-?$MC%18%10%01%13%18%10%0BJK3%25%10!JLCHJ%0F%10%03.MCJ%1F%02%12%185%3E%01:%0D+OD?X/%01!#%5C%0B%17%0B%09%17%0B%0B%09M+.?%25JM%1C%1F%07%11%1F%11%0CD%08%0F&%20BJI%07%06%17%25MCH#%0B%3E&JLA%0C%10%02-EK%18%0C%16%0C%07%13%04%0D%0BJ%00%25(!EK%1E%18%06%16%11%15%03BM#4%16!ODK%3E%1D9%11)OD?M?%05/!ODK%18%0C%16%0C%07%13%04%0D%0BJ&*+!EK%1E%18%06%16%11%15%03BM1%3E9%0F%00!%25MC%3EI?:D9,%037!LN0%1F%03%1F%0D%01%10%0E%02%0CE/%01!#O%0A%06#-J%19%16%02%19%17%17%04C%05%083$9%02%0E%25%259%5C%10%04%10%04%00%16%0D%08%03B$3%15%25LN%16%10%00%1E%16%10%0AGE%16%1C%1A%06%0D%02GE98A8?MN6IDA8?OFF98ABI?:0%1F%03%1F%0D%01%10%0E%02%0CE%09%02%18#OD%19%17%0F%17%17%16%09MJ%12%0E&+LND9%20%04%01$LN0JL%17%05%17%0A%04%19%0B%0A%04C%152%17*JL%11%11%07%10%12%1F%0CEBKIL%3CF9%3EKH99LLI%3E7%3EI?L6?87%3EI?:D9N18I?%3CF987H9O%3C0?8A8?9%3CF9878IEL6?87%3EKNO$5%09%25KKMNFJN18I?%3CFCN1%3E?O%3CF987%3EI?:09N1%3E??L6?87J%1F%02%12%185%3E+%14%0F*OD?X34%11#%5C%0B%17%0B%09%17%0B%0B%09M;2%19$J%174%07%25L%11%11%07%10%12%1F%0CE%0D%0F6-%3C%1E1%0F-%3EY%19%01%18%0C%06%1E%0A%0D%0AG86%08-KK%1F%15%08%16%10%18%0DBL%0C%1E%09#BJKOO(%10%00&KKM%1A%0B%17%0B%09%17%0B%0B%09M7%0B%0B+JM%1C%1F%07%11%1F%11%0CD%0C%20:#BJI%07%20!$MC%1E%04%11%09%0E%16%0C%05%0DB%13%17%09*M;%087#N%16%10%00%1E%16%10%0AG%0A%0E1#83%0F2*?%5E%17%05%17%0A%04%19%0B%0A%04C%11%09?*JL%11.%16%0A!EK%3E%1D%1B%10.OD?X%0C%16%173%3C8%0C%04%22KK9%5C%10%04%10%04%00%16%0D%08%03B(%02,%25LN%16%10%00%1E%16%10%0AGE/+%0B$JMN6%15?%19.JM:E7%03\'&JMN%10%04%10%1F49=%1E%18(MC%3E_%13%13%0A,%5E%0C%16%0C%07%13%04%0D%0BJ%0C%086%20EK%1E%18%06%16%11%15%03B%06%0F%20/LNF%11%1C%1D%25JML%20%0A*-KKO%0C%028,BJI=%16%0A*MCH++%01.JLA*-%02$EKN%01%0C8-OD%1F%03%1F%0D%01%10%0E%02%0CE#%06+#OD%19%17%0F%17%17%16%09MJMBH9?L69NKH99:F9N1%3E?9L6?81H99:6I%3E7%3E?MHEIDA8?OFF98CJI?:D9NKH99:%10%04%10%04%00%16%0D%08%03B%0E%0D/%25LN%16%10%00%1E%16%10%0AG4%13%02%22KKO&4%14%22BJI%25%084)MCH%0D%06%11%22JL%17%05%17%0A%04%19%0B%0A%04C%09%25%1E%25JL%11%11%07%10%12%1F%0CE+&+%22ODI%120%22!LNF%15%01/*JML8.4$KKO%04*.#BJ%1F%02%12%03%01%11%03%0C%0CD*/%20-BJ%19%16%02%19%17%17%04CJ%10%1E%1D%07%0A%0CCC?:D9N1%3E?%19%01%18%0C%06%1E%0A%0D%0AG%0A%1A%16%22KK%1F%15%08%16%10%18%0DBLL6?NKH99NFJM3%0A1!ODKOBHJ?L69DA8?OFF987H9O%3C0?87H99N6I%3E7%3EKM%1A%0B%17%10=87%06%25$JL7%5E%15%14%03%25Y%03%1F%0D%01%10%0E%02%0CE#%1A%14,OD%19%17%0F%17%17%16%09MJ$+%1B(LND9%120%10/LN0J%3C%0B%14/LND%1F%03%1F%0D%01%10%0E%02%0CE%09%16%0F,O(%14%15%22J%19%16%02%19%17%17%04C%05%083$9%20%1C%13*9%5C%10%04%10%04%00%16%0D%08%03B%3C%1B%04*LN%16%10%00%1E%16%10%0AGE9818?9L6?L1HCO%3C0IDA8?OFF98ABI?:0%1F%03%1F%0D%01%10%0E%02%0CE+%10%08,OD%19%17%0F%17%17%16%09M;%14%0D+JML,3?$KKO&%02;.BJI%25%0C;\'MCH%09)?+JLA%223%3E)EKN%09%20#.ODI$;9,LNF%016%09,JM%1A%0B%17%0B%09%17%0B%0B%09M%016%01&JM%1C%1F%07%11%1F%11%0CDO6?%3E%1D!!%22OD?MCH99N6;*=-JM:%10%04%10%04%00%16%0D%08%03B%20%3E%0D\'LN%16%10%00%1E%16%10%0AGE%090%06*JMN6\'%0B%08%25JM:EK%18%0C%16%0C%07%13%04%0D%0BJ:-%01%22EK%1E%18%06%16%11%15%03BMBHJ?L69DA8?OFF987H9O%3C0?87H99N6I%3E7%3EKNO4%0B6/KKMNFJN18I?%3CLI%3E7HCO%3C0?N1H99:0I%3E7%3E9O%3C0?%3EABI?:0?L%17%05%17%1106+.?%25JM:P7)3\'Y%02%12%03%01%11%03%0C%0CD&%3C%0A%20BJ%19%16%02%19%17%17%04CJ-0%01-MCJIL%00%1D5*BJK%19%01%18%0C%06%1E%0A%0D%0AG8.%3C.K%15*%05(K%1E%18%06%16%11%15%03B%02%067+?%10#%00%207X%1F%02%12%03%01%11%03%0C%0CD6$1!BJ%19%16%02%19%17%17%04C%09)?+JLA%223%3E)EK%18%0C%16%0C%07%13%04%0D%0BJ%10)2#EK%1E%18%06%16%11%15%03B%16%1B%0A&LNF/?%10&JML%0E%0F4%25KKO%0C%028,BJI)%25/*MCH%01#++JLA%00%25(!EKN%01%0C8-OD%1F%03%1F%0D%01%10%0E%02%0CE%19%06(!OD%19%17%0F%17%17%16%09MJ%3C%254,LNDI%3E7%1E%04%11%09%0E%16%0C%05%0DB1%01%20\'MC%18%10%01%13%18%10%0BJKJ%07%02&!MCJHL29%0F%22BJKMLEI%3E1H9?LL98ABI?:0I%3EA8?9:F9878I?:09N1%3E?9N%10%04%10%1F49-%0A:+MC%3E_%0B+%3E(%5E%0C%16%0C%07%13%04%0D%0BJ%0C%00%20%22EK%1E%18%06%16%11%15%03BM+%084!ODK%3E/%0D%00%22OD?MC%1E%04%11%09%0E%16%0C%05%0DB5%04*\'MC%18%10%01%13%18%10%0BJK99%3C%06%05)-KK9L6?L1:-3)EK8%17%05%17%0A%04%19%0B%0A%04C%09=%10(JL%11%11%07%10%12%1F%0CE\'%17%0C%22OD9%16%0F!-LN09%20&9%20LN0JLQ%1E%04%11%09%0E%16%0C%05%0DB)=%17\'MC%18%10%01%13%18%10%0BJK/%0C(*JLC8\'%0A%05+JL7KK%19%01%18%0C%06%1E%0A%0D%0AG%0A4%14/KK%1F%15%08%16%10%18%0DBLF6?N1%3EK?LLI%3E7%3E%1F%02%12%03%01%11%03%0C%0CD.:%16%20BJ%19%16%02%19%17%17%04CJOO6I%3E1BI?:FCN1%3E?O%3CF987%3E?O%3C0K%3EA89O%3C6I%3E7%3EI?L6?87H99:6I%3E7%3E9OFF987%3E?MLE%05%1D%19+JMN%10%0E%00%1EC+%15%0F+Y%03%1F%0D%01%10%0E%02%0CE%01%10%09%22OD%19%17%0F%17%17%16%09MJN18I?%3CFCN1%3E?O%3CF987%3EI?:09N1%3E??L6?87JILLLI%3E7HJOL6I%3E7%3E9O%3C0?LCHJOO6I%3E1BI?:FCN1%3E?O%3CF987%3E?O%3C0K%3EA8?9N%10%04%10%04%00%16%0D%08%03B%20%04%01$LN%16%10%00%1E%16%10%0AG,%093/KKO&%3C8+BJI%0F%087+MCH#!.+JLA%22\'-!EKN%09%0E3+ODI%069%00-LNF%05+%09%20JML%0A4%14/KKO%10%09\',BJI%07%0A%3C-MC%1E%04%11%09%0E%16%0C%05%0DB%03%17%08$MC%18%10%01%13%18%10%0BJKEC%3C,%11%0F%22KK9ODK%3E%1D%17%0D%20OD?%18%0C%16%0C%07%13%04%0D%0BJ%22%092%22EK%1E%18%06%16%11%15%03BMKB99L6?L1H99:%10%04%10%04%00%16%0D%08%03B%06%07:\'LN%16%10%00%1E%16%10%0AG%1E%17%09%20KKO%04%003*BJI)%25/*MCH+%1D%11%25JLA%22;%12%20EKN+%084!OD%1F%03%1F%0D%01%10%0E%02%0CE%1D%0B2!OD%19%17%0F%17%17%16%09M;6%02(JML%0E)*&KKO%04%003*BJI%25%084)MCH#%0F1(JLA%00%03%1E%20EKN+%084!ODI$;9,LNF%016%09,JML%0A4%14/KKO%10#6+BJI%07%0A%3C-MC%1E%04%11%09%0E%16%0C%05%0DB=%0E%3E\'MC%18%10%01%13%18%10%0BJKJ%07%02&!MCJHLLE9N18CO%3C0IDA8?9L6I%3E7%3E?9L6?L1H9?L69N1%3E?O%3CF987%3EI?:09N1%3E??LLI%3E7%3E?9NDIMA8?OFF98C%1E%0E%01%13M;&,%25_?E%20%3E9/0,)8$1%3C4#@HE%09%1A%1D%16%1CTGD%04%0A%1C%15%1F%3EF%08%13%07%04%15%00%00%1B%1F%13%0F%1C%15%1C%3EF%13%18%14GFA;;.31(!*%20%3CEA@$%09%15%07%04%07%00A%5C6A%5EHC6%07%07%02%00%19%1BK/:IW_%3EF%5BZN%3E%0F%01X%5CPA%16_RFN)%1B%11%02%0C1%0A%0C#%02%15A%5CUX%3EFXWNA-\':%25\'MN%05%0F%04%0BH,%04%0D%02%09FN+%03%13%01%04%03@_%5BR1@Y6A%5E8EQN:%07%09%0F%1A%02N%5BZQ?@%5B%5DONG%25.:)\'8==9.%3E8%22%3E;;*ANF%03%15%1A%19%15UAG%08%00%1A%08%0A%16%1D%1C;O%0D%1B%0F%02%1D%07%05%12%1A%1B%07%1A%1D%1B;O%16%10%1C@%0D%07%06%11%02%0C%12%0A@HEONG%01%0A%1A-%07%04%03%0C%08%1B,%11%22%05@IH%1A%1D%0D%19%0F%0F%04%03ANF%1B%00%1D%1A%11%00%1C%0CEA@%0B%12%01%3E8%0E%0F%0A%00%08%08@HE%03%1A%07#%17%1E%01%19%04%0AGFA%1F%1D%0E%13%17:%03%03%0B%0B%1F%0E%1CGFA%3EF%1B%00%1D%1A%11%00%1C%0CF%15%01%0E%01%03%0BFKO%00%06%12%06%08%01%08%00%1A%00%09%01C%0B%04%0F%1A%08%0F%01%0B%1AEA@%0B%12%01=%00%04%16/%0A%05%00%1B%06%1F%12@IH%03%0B%0E%1F%20%0A*%09%01%1A%09%02%0F%0B%1BHO@%1A%02%06%06%1D\'%0B-%07%05%15%0F%00%08%0A%1CFKO%0F%0A%05%00%1B%06%1F%12#%06%02%0E%02FKO%0D%05%09%1C%0B)%08%02%01%1C%08%1B%1D%25%04%05%0F%05HO@%1C%0A%12%05:%03%03%0B%0B%1F%08%01%07+%00%0A%09%07ONG%05%03%01%1B%0E5%0F%1A%0D%22%01%0C%0A%0D@IH%1B%0F%1B%002%0B%05%03%0C%1A%01%04%0F#%06%02%0E%02%3C%02%15%02%0CHO@%1C%0A%12%05%25%0F%1C%1A+%04%0F%1A%08%0F%01%0B%1AEA@%1A%03%03%0B%0B%1F%20%02%052%0E%1D%03%18%22%06%0C%05%04%0C%07%13ONG%15%1B%0F%1A%1F2%0B%05%03%0C%1A%0D%0F5%0F%1A%0D%1C,%1C%05ONG%15%1B%0F%1A%1F2%0B%05%03%0C%1A%0D%0F5%0F%1A%0D%1C*%1A%0A%07%1A+%12%01@HE%0C%01%0D%07%03#%01%055%07%04%03&%00%18%1E%15@IH%02%01%0C%0A%0D#%08%1E;%07%05%0E(%00%19%13%1B@HE%00%0A%0D#%19%0B%06%1F-%07%1A%12%0A%00%0D%19ONG%22%20#+%04%0F%1A%0C%08%1B%22%07%0A%05%0B%0DHO@;%02%12%1A%0C%0B%0EN%01%05%08%0D%00%07%03%07%12%0A%05%01GFA%19%09%19%0F@IH.8!8.TI\'%1CN%1B%0E%0F%06%08%15O%1D8%1F($%06F%1C%0F%04%1D%00%1DI%0A%00%0D%09%07%0C%0B%07%12%0AN%06%04A%1D%0C%13O%00%09%1D%04%09%08%02%00%1C8EA+%1F%0F%1B%0BH%1E%12%0F%1BF%0A%03H%08%0E%03%19%13%1B%0F%0C%04%13%0B%1AF%0C%01%05%1B%00%1C%1D%0F%03%06%09%0F%0E%1D9HANF%08%0D%07%0A%0DANF%1B%04%00%0D%0F%01%09FKO%0B%11%16%06%1C%0D%0FONG%15%1B%17%04%0EONG%02%06%1D%18%07%00%17GFA%00%07%05%04@IH*$%1E.ONG%05%0C%1A-EA@%1D%07%1D%09%0D%1FONG%01%07%17-EA@%0A%0E%0E%00%0F%0EONG%0A%00%09%01%05\'%01%1B%0BANF%18%14%0C%04%0F%1B@HE%11%1C%0C%10%0A%00%1C/%04%08%08%13%03%1AFKO%1A%10%16%0A@HE%15%0B%11%12ANF%02ONG%05%03%0F%1B%18-%07%1A%12ANF%1F%0E%09%0E%0A%0A@HE%07%0FD%03%16%0BFKO%08%08K%0A%17%0DF%12%02%08%15%07@HE%08%00%0F%09ANFQA@IH%09%0FE%02%0F%08%06K%0C%07%1A%08%0D%0BGFA%1D%1D%08%02%0B%1A%15ANF%0D%00C%0A%0E%0A%0D%03F%02%07%1B%05%03%0BFKO%0B%1B%14%00%1CFKO%08%08K%1B%07%05%0E%12C%0A%0F%1D%0D%04%0EONG%05%1D%0B%09%1F%04+%05%03%02%0B%06%1FONG%02%06%18FKO%0D%05%07%1C%1D&%0A%0C%0BGFA%00%07%1F%08%08%00%05%0E%1A%01%04%0FNGFA%07%06%05%04%1C!2%22%22FKOR%00F%0C%02%09%18%12SK%00%0E%1DHEA@KXSA%01U%5D%0A%00%10O%0D%04%0A%12%1DTD%01%01%1C%02%07%07%0A%07%1B%07%07%05L%0D%06%08%1B%0B%06%1FCPU%15%1B%1C%07%05%06PGFARG%18%15%1C%06%08%08PT%09%13PGFARG%0F%08%18WHO@%09%1B%11%0B%07%02,%06%01%07%05@IH%0E%0A%0CEA@%1A%0E%00%19FKO%1C%0C%0B%00%18%0DEA@%1D%14%0E%00%1B%02%15%07%06%08%0A%00%0CEA@%06%08%0C%0BFKO%1E%08%14%1C%0BFKO%09%0C%12&%1A%0D%06ONG%03%0C%02%01%1B%12%0B6%0A%1A%00%09%19%3E%0F%0A%05%00%1B%06%1F%12@IH%1B%01%03%0E%0F@IH%01%07%0B%00ONG%15%0E%18%0D%0F%20%1AGFA%1A%07%222!:%12%1D%07%06%0CONG%15%0A%1A!%1F%04%03GFA%1D%1C%19%08%00%0E%0F%09%17FKO%0F%0A%05%00%1B%06%1F-%07%1A%12,%01%06%1F%00%07%07%03%1D@HE%0A%0B%10%15ANF%07%04%00%0E%12%07@HE%20+%18#ANFW%11N%1A%12%16%02%0DVC%1A%0C%1E%1BC%09%07%08%09%07%5CO%0D%0D%05%15%0B%1B%5DO%0D%07%07%0E%1CSF%19%0F%1ACLC%1D%03%17%1AE%18%04%0D%06%08%0B%0F%1A%12HUKX!%0B%06%03%14%03%08F%0C%01%06%1F%00N%1A%07%03%18%09;ORF%16Q@HE%00%0D%0A%09%1A%00%1CF%0D%07%1A%12B%07%1C%0E%0C@IH?%1ATQANIFONHKANIFONHKANIFONHK%5D%1D%19%07%01N%0B%07%00%1D%1A%5BM%0F%0B%08%0E%1B%07%12B%02%01%18%15C%00%12%0A%03E%1E%12%0B%1BDQ@HE%5DA%1A%16%0E%00V;%15RSFONHKANIFONHKANIFONHKANIZ%0B%07%1EK%02%02%08%15%1CSJ%0A%02%0D%06%13%01%1AE%07%08%1D%1DK%06%1A%0D%06L%0F%0A%12%06%01%06%18CP9%12STHKANIFONHKANIFONHKANIFONHKANU%04%1A%1A%1C%04%0FN%0A%0A%0E%1D%1BVC%0C%1D%08B%0F%0B%08%0E%1B%07%12B%0F%0B%1F%08%01%07F%0D%1A%06F%14%1D%0CDO%0A%09%1F%00C%1B%07RLFKOLW3%1C%0F%1AWN%0C%1C%12%1B%01%06U1%1AU%5CONHKANIFONHKANIFONHKANIFONHK%5D%0C%1C%12%1B%01%06K%02%02%08%15%1CSJ%09%15%00D%07%0C%0D%07%1E%0F%1AD%07%0C%1A%01%04%0FN%0B%12%01C%0C%0E%0D%0B%1D%03MN%0C%0A%15%0FD%14%0ESJEA@KX*%16%0B%07%14%07%1BZ@%0C%1D%1F%15%01%07X?%1ATQANIFONHKANIFONHKANIFONHK%5DA%0D%0F%19PFKO%08%05%03%17@HE%10%1B%0C%14%16=%0D%07%04%0D%1D%09%1D/%04%07ONG6A%0C%1C%05L%1B%1A%03ANF%0D%0E%1C,%07%0C%06FKO%0A%08%12%0E%1D%0D%1FONG%14%0E@HE%17%0F%05%13%0A@HE%22%01%07%12%0EN+%0A%13%1C%0C%01%0E%0A%09EA@-%07%0B%01%1BK%05%0BIHO@H%1B%13%0B%0C%08%0C%06%01%0F%0E%1D9HANF;O%0C%1D%08B%0A%0D%07%04%1A%0CHO@+%04%0F%1A%08F=%0B%05%04%17%07%0D%07ANF*A%0D%06%08%1B%0FHEA@I%00%00%07H%0E%19%0D%05%13?%1A!V%05%0F9HANF;O%0F%0A%12%06%18%01%1F%18C%00%12%0A%03H%02%0F%1E%1C%124%1A%11%1B%04SK%05%07%0B%0B%00%03%01%11D2T%06%04%15FS%02%06%1D%09%09%0D%0B%0DOANF%08%09%0B%0A%0D%0A%0AFKO%0A%00%15%0E%0C%04%0E%05@IH.%09%1D%0A%13%0A%0CHO@\'%1B%04%1C%086%1B\'&;%15\'#%09O%0B%05K%00%00%0D%07%02%0B%06%1F%0EN%06%13O%0B%05K%13%0B%1A%00%1D%07%09%06%04%00%1D%09?@FKO%1A%1B%0F%02@HE$%1C%1B%09ANF;1%01%1BF%09%0F%1E%04%13BI%16%1D%0B%0D%05%02%06%08F%00N%0B%0A%0C%1E%06F%0B%0BH%1E%12%1B9%12&&%1A%02%0E%3EGHO@)%1E%15%0B%07%12%06%0D%09;%15\'\'6%1B\'%22%04ONG0%0A%1C%01%0D%08%0D%08%08%0B%01H%1F%0E%05%0C%08O%1D%09%07%17%019H?@8EONG%0B%0A%1D%1B%0A%06%0BGFA%07%06%08%0D%1B%0D%03%1C@HEU%5EXHO@%3C%04%0A%0B%07F&%00%1E;%15\'!%0A%06%0A%07EA@=%03%01%1A%09%05%05%01I%14%0A%0F%1D%1F%04%00%1D%0F%0C%0F%1AK%02%01%04F%0EN%1B%0E%0F%06%08F%1C%0F%04%1D%00%3EG6A%3EFEA@:%03%1C%1D8%1F($%06F*%16%18%02%13%0F%0D%07ANF;1%01%1BF%09%0F%1E%04%13BI%0F%01%1D%01%19%00N%1A%13%0EN%1B%0E%0F%06%08F%1F%0F%1A%0AA%0D%06%08%1B%07%06%1E%00%1C9HANF8%04%00%01%07O%20%0D%08%04%1D%1A6%1B\'%20%19%08%0FGFA%3E8%04%13N%0F%07%19%01%1AGA%07%07%15%06%1C%09K%12%1B%08F%1C%0B%06%03%00%3EGHO@-%19%13%01I%08%00N%0E%07%14%16%06F%0B%0BH%09%14%1D%0A%07O%0A%0DK%15%0F%1B%03%09%0F%1BQONG%12%0E%1D%03%18ONG\'%1B%0B%06;%15\'\'6%1B\'%22%04ONG(%0A%00%00%1E%0C%0FI%12%0E%1C%0D%0D%00N%1A%03%03%0B%0B%02%0E%00%08%02%0E%3EFEA@%04%0F%01:%01%06%04@IH%02%0F%10?%08%03%0CHO@8E%00%0D%1D%0F%19%07%1C%12L%07%1D%03%02@HE%08%00%19%13%1B5%1C%12%11%0BTD%0C%06%0D%08%0A%0C%06%1EM3FKO%08%00%08%0B@HE%08%0AGFA%3EF%0A%02%1A%00%10%06%1A%11F%12%0D%06%14%0AC%1B%0E%0D%0B%0A%12%00%1CFKO%1E%1C%15%07@HE%12%0D%06%14%0A@HE%13%0B%08%0A%02@HE%04%0A%1C%15%1F@HE%11%02%08%12%09%01%1A%06ONG%11%0A%0C%0B%07%08%0B%07%12ANF*%02%0D%0C%16%1B@HE%00%1E%19%0A%06%0D%09%1F%08%01%07I%05%1D%07%05ONG%1EB%0F%18%02L%1C%0C%07%03%03FKO%16D%07%1F%07E%1B%0D%0F%1D%00%00%1C%05EA@%3C%15%0A%1CE*%06%0B%07%12ANF(%0E%00%1D%03%01%1AE?%18%1E%0CHO@:%0E%07%0B%1B%03%1D@HE%09%1A%1D%16%1CTGD%02%1C%00%0B%1C%01%06%18%15%1C%08%13%1C%1D8E%19%17%13IANF$%13%07%0E%0F%01@HE%09%1A%1D%16%1CTGD%02%1C%00%0B%1C%01%06%18%15%1C%08%13%1C%1D8E%19%17%13HO@;%0E%02C/%03%1B%0D%00F2%07%1D%03ANF%08%13%01%1A%15B%1D%01%1F%04@IH%3C%0B%0BF\'%0B%1D%05%07C%25%04%05%0BGFA%0D%07%19%12@IH%3C%0B%0BF\'%0B%1D%05%07C,%0E%12%1AGFA%0B%05%1B%15%17GFA%3E8%19%08%01%1B%0F%1B%17FKO%1BTVANF9%04%0F%05%0F%15%0F%06%0F%0EN%05%09%08%07%06;O%3EG6A@HEN%1C%0C%01%06%1D%1C%19%00%1A%00%09%01A%0D%0F%14%1D%19HO@8;.==HO@%09%1E%15%066%12%00%05%0D%05ONG#%1D%1C%07K%05%0BI*%00%09%01%05ONG%25%1D%0B%0C%0E%0F%0D%00%07%06%1DH%02%0F%189%12&&%04%02%05%0F%1A6AN%3E%0E%13%07%0F%0F%1E%1B%0DK%12%0B%1CF%1A%1D%1D;%15\'!%14%06%01H%0EA%1D%0C%08%07%0F8EONG6?%1C%07%08%04%1D%1A%07%02%0B%06%1F%0E@IH-%1B%1B%08%00%00%0D%09O%02%01;%15\'\'6%1B$%5D%0E%12%3EG6A%3EFEA@F%14%00%01%05D%14%1D%0C%14P%02%01%18%151%08%0A%03S%1C%19%14%0BO%11%06%1A%004%02%0F%1B%02%1CS%1C%19%14%0BGFA)-?ONG%1EB%0F%18%02L%05%0C%1FANF%19%0E%01%04%15ANF%05%00%03%0CHO@%1B%0E%15@IH%1B%01;%1F%13%07%07%01ANFQONG%0B%0E%1A%0B%03ONG%0E%0E%1DFKO%08%1B%09%02@HE%00%00%1A%11%0A%1C7%18%15%0F%1D%13%1C@HE%0C%0F%19HO@%1A%04%0E%036%0F%01%08%07EA@%19%13%0D%02%01%08%00%1A%00%09%011%1C%0A%13%09%0C%12ANF%0C%04%1AGFA%1D%1C%19%08%00%0EHO@%1B%1B%0D%07%1DHO@%1B%1F%00%1C%1D%158%07%1C%03ONG%14ANF%19%0E%01%04HO@!%0F%04%00%1D%0F%09%07%0B%0A%05%0F%1AFANFK%0D%079%12&%208%1F+%5B%0C%15O%1E%09%19%00N%1A%03%03%0B8%1F(%209%12&$%07;O@IH&%00%0E%04ONG(%0A%00%00%1E%0C%0FI%0A%06%3E%1C%22/%3E%1D/%25%01H%0E%0F%0D%06%08%1B%1C%09%0F%00N%19%07%1D%0FH%04A%08%00%0A%1B%1C%07K%12%0B%05%03%0C%07%07%05%00%0A%066A@HE/%0B%07%0E%1A%03%09K5%0F%1B%03%09%0FFKO%209%12&$%07K%07%01%1B%07%02N%0D%05%02%01%07%12%1D%0F%0C%0A%12N%05%0F?%1A!%251%1A#S%0A%1DH%1B%00%1C%08F%00N%0E%02%0D%1A%1B%09O%1D%0D%07%04%0D%00%09%01%0F%0C%041@GFA%20%0D%05%09%1B%04%07O%1D%09%07%00N%0C%08%0C%01%06%1F%13%0F%0D%07?@FKO%20%0C%08%07%1B%05%0AA=%08%0A%0E@HE/%0B%07%0E%1A%03%09K%12%0F%05%07O%0B%06%08%0E%00%1D%14%0E%0A%09K%11%0F%1B%07O%01H%1E%12%1B9%12&&%1A%02%0E%3EGHO@-%19%13%01I%07%00N%0A%1E%12%0D%08%14O%1D%09%07%00%1DI%02%00N%1D%18%14%3E%1D/\'%1C%01%041@GFA%0F%04%07ONG%0A%06%03%01%1FONG%09%09%08%1B%0E%15@IH%06%1D7%0E%19%0F%04HO@%1F%02%15%066%07%01%1D%1F%0E%13@IH%06%1D7%0E%12%1D%08%1FANF%1C%08%1A%019%0E%1E%18%07%181%04%09%02%0B%06%1FONG%03%17%1E%01%19%04%0A6%09%01%02%11EA@%0F%0F%03%1A%0D%19%3E%0B%11%16%06%1C%0D%0FONG%07%01%1D%1F%0E%131%1A%12%0E%1A%1D%18%04%1DTHO@N%0A%0F%1D%1E%03%1D1%1B%1F%00%1A%1C%15%0A%1DUEA@%0D%14%0E%08%1CEA@%19%13%0D%02%01%08%00%1A%00%09%011%1C%0A%13%09%0C%12R@HE%0B%01%00%08ANFMONGI%1B%03%1BD%15%0F%1A%0D@%1A%07%0F%0EQGFA%0B%06%1F%13%07%0C%15ANFVONG%00%06%02%1C%0E%13@IHS%1EH%18%15%17%05%03RL%1C%0E%19%1AD%07%03%07%0F%05%5BN%0A%03%01%1A%0D%19ZN%0A%09%03%01%1AQA%18%08%14GCE%0E%02%02%00%16%1C%0BE%1F%04%16%1DK%1C%0B%0B%04%0F%0A%08%14%16GSK%11%0F%0D%02%06%00%0FQA%5CY%16%17UJU/%0B%07%0E%1A%03%09K%15%0F%1B%03%09%0FH%0E%0F%0D%06%08%1B%1C%09%0F%00%3EGZ@%1EVEA@A4%0E%1D%0B%1E%0F%06%06OANFC1%3E%0C%08%0B%0B%06%1F%04GGFA%0F%0B%1F%08%18%00%12%16C%01%1F%04%03IHO@%1A%0E%05%0F%0A%07%00@HE1%1AU%5CONHKANIFONHKANIFONHKANIFS%0A%01%1DA%0D%05%07%1C%1DUI%00%0D%1D%0F%19%07%1C%12L%07%1D%03%02C%1C%04%11LW6%1BRRKANIFONHKANIFONHKANIFONHKANIZ%06%00%18%1E%15N%1D%1F%1F%0BUI%02%06%0C%05%04%0C%07%13CN%1F%07%03%1B%0DVC@IHMN%01%0F%5CL%08%05%1B%07%1E%02%15%17DHO@JKONGX?%1ATQANIFONHKANIFONHKANIFONHKANIFS%02%09%09%04%02I%00%00%1CUI%00%0D%1D%0F%19%07%1C%12L@IHMPFKO%3E%1DZUNHKANIFONHKANIFONHKANIFONHKANIFOR%1B%1B%00%00I%15%1B%17%04%0E%5CL%0A%09%03%01%1AQA%18%08%14GCE%0E%02%02%00%16%1C%0BE%1F%04%16%1DK%1C%0B%0B%04%0F%0A%08%14%16GSK%07%01%07%12B%1D%01%11%04TIV?@P%5E%04%03RF%02%0F%1A%0C%08%00D%0A%0A%08%1CQA%5B%19%1ETLVEA@UI%1C%1E%09%05_%3E%1DZUNHKANIFONHKANIFONHKANIFONHKANIFO@HE1%1AU%5CONHKANIFONHKANIFONHKANIFONHK%5DA%05%07%0D%0B%04U1%1AU%5CONHKANIFONHKANIFONHKANIFSA%0C%02%17P9%12STHKANIFONHKANIFONHKANIFONT%18%04%02%0C%05%1BN%0B%07%00%1D%1A%5BM%0F%0B%1F%08%18%00%12%16C%1B%08%0E%1C%0CK%1C%0B%04%0E%02%1A%06%14MN%07%05%02%02%00%05%04SJ%0E%17%0B%07%12?@%1B%1F%0E%1E96%1D%01%18%0A%06%0F%1D%0F%00%00@BCP9%12STHKANIFONHKANIFONHKANIFONHKANU%09%1F%1A%01%04%0FN%1F%07%03%1B%0DVC_YVMPY%5BQKUI%00%1E%1C%02%0E%00W6%1BRRKANIFONHKANIFONHKANIFONHKANIZ%00%1E%1C%02%0E%00I%10%0E%02%1D%0E%5CLPVMPQ%5BDRF%09%1F%1A%01%04%0FP9%12STHKANIFONHKANIFONHKANIFONHKANU%09%1F%1A%01%04%0FN%1F%07%03%1B%0DVCVYDQVXN%5DA%06%16%1B%07%07%05_%3E%1DZUNHKANIFONHKANIFONHKANIFONHKAR%06%16%1B%07%07%05A%18%08%0A%1A%0BUIV%5EKXX%5EMWN%01%19%12%06%01%06U1%1AU%5CONHKANIFONHKANIFONHKANIFONHK%5D%01%19%12%06%01%06K%17%0F%05%13%0ASJ%5DQLWP_KTD%0E%1E%1D%0F%00%00V;%15RSFONHKANIFONHKANIFONHKANIFONHW%0E%1E%1D%0F%00%00H%1D%00%02%1C%03RL%5D%5BCP%5CVJRG%04%11%1A%00%09%01P8%1F%5DTIFONHKANIFONHKANIFONHKANUI%1C%0B%04%0E%02%1AW6%1BRRKANIFONHKANIFONHKANIHO@%1C%02%15%02%0CHO@T%18%11%0F%07F%1C%1A%11%07%04SK%05%00%02%07%19%5BN%1F%07%1DFEF%04%0D%05%0F%1F%1D%0DF%16%0F%1B%08%06%00%0FBZN%0F%09%01%1AE%18%08%14%0C%5CO%5E8EY%5B%0C%0BTN%05%0A%13%09%00%08B%02%0D%0D%15TIS%1F%16SI_F;%03%0B%0F8%1F(%209%12&$%07KLN%20%01%01%01%1A%0A%05%0F@Z@%1D%18%0A%0FPGFA%1A%0D%13%15-%06%08%1B%0B%06%1FONG*%06%3E%1C%22/%3E%1D,Z%0B%1BK1%3E%0C%08%0B%0B%06%1F%04%1DGFA%22%01;%15\'\'6%1B$%5D%0E%12N,%1E%1F%07%1A%0A%05%0F%1AHO@%01%05%0F%0B%1B1%06%0A%1C%03ONG%04%03%01%0B%00ONG%0F%01%0A%0D%1F%04%1C%04%0F%01%0F%1C%0EONG%25%00%00%06%0E%02%1A%00%09%01@HE%0A%0B%0C%16B%0F%04%02%17%0BGFA%1D%09%06%04C%06%14%06%09%01%05ONG%0B%0A%1A%00%04%05@IH%07%0B%09%0F%04%1C%1AHO@%0A%04%05%17GFA%01%03EA@!2;%3E8KONGF%0A%03HEA@IHO@%1B%1F%00%1A%1C%15ANF%01%12%01%07HO@%1C%0A%06%1DGFA%1D%07%06%04@IH%1B%01$%04%16%0B%1B%25%0E%1D%0DEA@%1B%03%0B%0F8%1F(%209%12&$%07EA@\'%03%01%06%1D%06%00N%05%0F?%1A!%251%1A%20,%00N%1E;%15\'!%0A%06%0A%09K%11%0F%1B%07O%0B%06%1D%08%0F%1B6A@HE%15%0F%1A%0D0%07%0CEA@%08%08%1C%19%0D%19%3E%07%0DHO@%1A%04%0E%036%08%0E%03%0D4%07%01%1B9%0E%1E%18%07%18@IH%1B%07%05%0E%3E%03%00%08ANF%1F%08%03%0C9%02%0F%10EA@%00%150%0A%1A%0A%07%1AGFA+%06%1D%08%0F%07%02%00N%3C%0A%13%0B%0F%07%1C@HE$%00%1F%0F%0E%00%0C%04A@IHO%1A%09%19%04%08%08%15?@8E1@GFA=%1D%08%04%1D%1A%09ANFK%15%0F%1B%03%09%0F%1BK%04%00%1F%0F%0E%0A%09%181@GFA+%1A%19%0EN%07%09O+%06%1D%08%01GFA(%09%07%09%0FI%07%00N%0D%05%17%07%08%14O%1A%09%19%04%08%08%15UNFKO%02%06%01ANF;%18PSZZN8%12_UW+O+%0B%07%08%1E%1A%03O%22%1D%05%00%1CSFANFK1%17W%5DQ#H;%18PSZZ@9%5C%0B%17%0B%09%17%0B%0B%09M#%20#%25JM%1C%1F%07%11%1F%11%0CD@1%17UZTRC%1A%0B%17%0B%09%17%0B%0B%09M7%1F%10%25JM%1C%1F%07%11%1F%11%0CD*/%20-BJI%07%20!$MCH%01#++JLA%08%0D%3E.EK%18%0C%16%0C%07%13%04%0D%0BJ%14%20\'!EK%1E%18%06%16%11%15%03B%06%072-LNF#%0A3(JML,%093/KKO%04%3E%01*BJI%25%3E%1B%25MCH%01%096%22JLA%14%06!.EK%18%0C%16%0C%07%13%04%0D%0BJ2%15%10!EK%1E%18%06%16%11%15%03BM%1D5%12#ODKN1%3E%1F%02%12%03%01%11%03%0C%0CD%14%14%15#BJ%19%16%02%19%17%17%04CJ%2567,MCJ9!%09%0F$MC%3EJM%1A%0B%17%0B%09%17%0B%0B%09M/%11%04%25JM%1C%1B%03%17J%0C%14%15!PJU%12WRT_XGU%05QRTW%5EQLQ%14%0A%0D%0B%08J%0A%1C%12$XO%5C%5BS%5DUWAW%02PUZSWTND%11%12%03%17%01%0CO%02%14%14,J%19%07%06%1E%07EBS-WSZRTZRSTA%5D%1AQ%5CP#SV)K_%05%15%13%22ZER%1D%5BS\'SS@R%0AXSUUVZK%5E%11%00%0D%0A%14%19B4?%11!Y.%1C%0A#W%25%17%0A%04%19%0B%0A%04K#1%0C&J%20.\'(LNA%112%07.JMK%20,%04-KKH2%1F%06+BJKMODY$%0D(+LNV%0E%00%1EC%113%12._4?%11!?%04%00;%20BJI%13%0F=\'MC%3EY%12%06%1FB(8%0F!YO%5D%0DQZSSPQHR%1D%5BSRVUDY%12%02%0A%0E%01O%200%09)_JU%5E%5BUVZFR%0BU%5DRUYVKM%14%1A%0B%11%09%0BJ)5%01!L%11%00%03%17%02MJTSUUP%5EHR%0AXSRTS%5BK_\'1%0E\'ZET%5DYPTIW%02PU_PSQNV%19,%1B%0B$?.%1C8*BJ?Y68%10&12+7#EKN//0(OD?%5E;6%10\'%3C%063%0C)KK9Z(2%06#X%1F%06%15%08%03%0EQ%00%03%17%02MJU%12WRT_(GU%05QRTW%5EQLP.0%08$PC%16=%16!%5BO%5D%1ATZTTVJ%5D%0DWZPWTPDXMZ%0CPTS%5BPWGUU%5DR%5CK%5E%08%11%07%05%0CV%1F%18%08%11%07%05%0CV%01%04%19%06BLW%15SU(!ZIW%02PU_UQSNW%0D%13%1B%25_E.%1C%0A#UKR+TYUU%5BSSUWKR%1D%5EUQ%25P%5C&LPKR%0BV%5DRUYQSAQXWRSJY%06%15%08%03%0EQ%1E%10%01%13%18%10%0BJ*%13%0C!V%1F%3C%0B&!LNV%04%10%04%00%16%0D%08%03B%0A%3E%0C!LN%16%10%00%1E%16%10%0AGE#%0A3(JMN6\'%0B%08%25JM:EK%18%0C%16%0C%07%13%04%0D%0BJ*-%02$EK%1E%18%06%16%11%15%03BM%094%0C/ODK%3E%1D9%11)OD?M%01%14%0C(ODK%18%0C%16%0C%07%13%04%0D%0BJ%083%0D$EK%1E%18%06%16%11%15%03B%069%08\'LNF/\'(+JML,3?$KKO%04%3E%01*BJI%25%0C;\'MCH%01%05%1D*JLA%22;%12%20EKN%1D-6*ODI$%05:)LNF%053%1B&JML%0E!$%20KKO.%3E%0B,BJI%07%0A%3C-MCH#%0B%3E&JLA%0C%00%12(EKN%09%0E3+ODI%069%00-LNF%01%08;,JML%0E1%06%25KK%19%01%18%0C%06%1E%0A%0D%0AG(.?(KK%1F%15%08%16%10%18%0DB%25%084)MCH#5=#JLA%10%17%08-EK%18%0C%16%0C%07%13%04%0D%0BJ%04,%07$EK%1E%18%06%16%11%15%03BB6%16RTS%5EE%18%0C%16%0C%07%13%04%0D%0BJ%04%0A5$EK%1E%18%06%16%11%15%03B%06)%22(LNF%01%08;,JML,%0D%3C!KKO%10#6+BJI1+%3C,MCH#%0F1(JLA%00%25(!EK%18%1D%0F1/ODY%03%1F%0D%01%10%0E%02%0CE#%0A6\'OD%19%17%0F%17%17%16%09MJ%06%0F(!LNDIM?7%0F#ODK%18%0C%16%0C%07%13%04%0D%0BJ%00%07/$EK%1E%18%06%16%11%15%03BMAH9O%3C0?%3EA8?9LEIN1H99:6I%3E7%3EKMLEIN1H99:6I%3E7%3EK%19%01%18%0C%06%1E%0A%0D%0AG(%04+)KK%1F%15%08%16%10%18%0DB=%16%0A*MCH++%01.JLA*-%02$EKN%01%0C8-OD%1F%03%1F%0D%01%10%0E%02%0CE3%02\'\'OD%19%03%1F%165?2%03%03-BJ?Y*%19%0C#BJ9%13%1F%1F(MC%3EY)%13%03$MC83-4)JLA&.6+EK8W%05%17%1106/3%05*JM:V%1F%03%1F%0D%01%10%0E%02%0CE+%00*\'OD%19%17%0F%17%17%16%09M;%14%0D+JML%0E1%06%25KKO&%3C8+BJI-(%0B!MCH%05*%04.JLA%00%25(!EKN%0D5%13!ODI%069%00-LNF7);-JML%0A,%06)KKO&%3C8+BJI%0B%05%1B-MCH%01%096%22JL%17%05%17%0A%04%19%0B%0A%04C7%3C%1F.JL%11%11%07%10%12%1F%0CE%01.:%22ODI%06-/$LNF%053%1B&JML%0E1%06%25KKO%00#%01&BJI%2567,MCH7(6#JLA%0C%00%12(EKN%09%0E3+ODI%069%08\'LNF#%0E%3C&JM%1A%0B%17%0B%09%17%0B%0B%09M%15?+%20JM%1C%1F%07%11%1F%11%0CDO6?%3E1%3E?O%3C0K%3EA8?9%1A%1E%0F=-KK_%01%18%0C%06%1E%0A%0D%0AG%1A%16%0A.KK%1F%15%08%16%10%18%0DBL*%15%13)BJKOO$%0B1)KKM%1A%0B%17%0B%09%17%0B%0B%09M;%10%18\'JM%1C%1F%07%11%1F%11%0CD*%19%0C#BJ9=%12%07,MC%3EY%19%01%18%0C%06%1E%0A%0D%0AG%1E%13%0C.KK%1F%15%08%16%10%18%0DBL%00+%25/BJK?%107%11(BJ?L%3E%0C%15(BJK%19%01%18%172D%22#%09#P%04%10%04%00%16%0D%08%03JL%11%11%07%10%12%1F%0CE%5BQ%1F_%01%18%172D%00Z%0B#P%04%10%04%00%16%0D%08%03JL%11%11%07%10%12%1F%0CEYR%1F_%01%18%172D%00%033#P%04%10%04%00%16%0D%08%03JL%11%11%07%10%12%1F%0CE%5D%1EY%02%12%185K/+;%20Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BT%5C%1EY%02%12%185K3W3%20Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BVX%1EY%02%12%185K+%206%20Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BVY%1EY%02%12%185K;6%25%20Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BWR%1EY%02%12%185K%19%10(%20Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BVR%1EY%02%12%185K%19%16%05!Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BVS%1EY%02%12%185K?R%0B!Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BQZ%1EY%02%12%185K;4%06!Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03BW_%1EY%02%12%185K%01%08T%20Z%0B%17%0B%09%17%0B%0B%09EK%1E%18%06%16%11%15%03B%5D%17X%04%11%12:L(8%5B&Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MQS%17X%04%11%12:L,\'P&Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MSU%17X%04%11%12:L%0E%09:%20Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MPW%17X%04%11%12:L(%20S%20Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MPS%17X%04%11%12:L%02%5D0%20Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MPR%17X%04%11%12:L%06X-%20Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MSP%17X%04%11%12:L$%1F/%20Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MQQ%17X%04%11%12:L$%1D%0A!Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MQP%17X%04%11%12:L%12%18%07!Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MPV%17X%04%11%12:L%3C3%05!Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MQR%17X%04%11%12:L0%3E%02!Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MSQ%17X%04%11%12:L%0A%02P%20Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MST%17X%04%11%12:L4%25V%20Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MPT%17X%04%11%12:L4;%20!Y%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MPQ%17X%04%11%12:L%0AY%09%1BY%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MSR%17X%04%11%12:L,%1B%00%1BY%01%18%0C%06%1E%0A%0D%0AOD%19%17%0F%17%17%16%09MQU%17%1EK\")")}();const UrlD={[fuuW.TWrR(0)]:fuuW.PTTR(1),[fuuW.LQlS(2)]:fuuW.b98R(3),[fuuW.zDDS(4)]:fuuW.vyyS(5)};let oncD=[];let QofD=fuuW.TSnQ(6);let kkWC=(NaN===NaN);const MlZC=document[fuuW.PNiQ(7)](fuuW.TWrR(8));const MFMD=document[fuuW.PNiQ(7)](fuuW.PTTR(9));const oHPD=document[fuuW.PNiQ(7)](fuuW.LQlS(10));const ICGD=document[fuuW.PNiQ(7)](fuuW.b98R(11));const kEJD=document[fuuW.zDDS(12)](fuuW.vyyS(13));const EzAD=document[fuuW.PNiQ(7)](fuuW.TSnQ(14));const gBDD=document[fuuW.PNiQ(7)](fuuW.PNiQ(15));const AwuD=document[fuuW.PNiQ(7)](fuuW.TWrR(16));const cyxD=document[fuuW.PNiQ(7)](fuuW.PTTR(17));const EXyA=document[fuuW.PNiQ(7)](fuuW.LQlS(18));const gZBA=document[fuuW.PNiQ(7)](fuuW.b98R(19));const AUsA=document[fuuW.PNiQ(7)](fuuW.zDDS(20));const cWvA=document[fuuW.PNiQ(7)](fuuW.vyyS(21));const wRmA=document[fuuW.PNiQ(7)](fuuW.TSnQ(22));const YSpA=document[fuuW.PNiQ(7)](fuuW.PNiQ(23));const sOgA=document[fuuW.PNiQ(7)](fuuW.TWrR(24));const UPjA=document[fuuW.PNiQ(7)](fuuW.PTTR(25));const UjXA=document[fuuW.PNiQ(7)](fuuW.LQlS(26));const wlaB=document[fuuW.PNiQ(7)](fuuW.b98R(27));const QgRA=document[fuuW.PNiQ(7)](fuuW.zDDS(28));document[fuuW.vyyS(29)](fuuW.TSnQ(30),function(){siUA();Immp(fuuW.PNiQ(31));console[fuuW.TWrR(32)](fuuW.PTTR(33));});function siUA(){kEJD[fuuW.vyyS(29)](fuuW.LQlS(34),MxyB);oHPD[fuuW.vyyS(29)](fuuW.LQlS(34),()=>MJXz(fuuW.b98R(35)));ICGD[fuuW.vyyS(29)](fuuW.LQlS(34),()=>MJXz(fuuW.zDDS(36)));gBDD[fuuW.vyyS(29)](fuuW.LQlS(34),kohz);gZBA[fuuW.vyyS(29)](fuuW.LQlS(34),()=>EXyA[fuuW.vyyS(37)][fuuW.TSnQ(38)]=fuuW.PNiQ(39));EXyA[fuuW.vyyS(29)](fuuW.LQlS(34),MdLA=>{var ofOA=fuuW[fuuW.TWrR(40)]();while(ofOA<fuuW[fuuW.PTTR(41)]())switch(ofOA){case (0x75bcd15-0O726746425):ofOA=MdLA[fuuW.LQlS(42)]===EXyA?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):ofOA=fuuW[fuuW.PTTR(41)]();EXyA[fuuW.vyyS(37)][fuuW.TSnQ(38)]=fuuW.PNiQ(39);break;}});cWvA[fuuW.vyyS(29)](fuuW.LQlS(34),ornz);AUsA[fuuW.vyyS(29)](fuuW.LQlS(34),IaFA=>{var kcIA=fuuW[fuuW.TWrR(40)]();while(kcIA<fuuW[fuuW.PTTR(41)]())switch(kcIA){case (0x75bcd15-0O726746425):kcIA=IaFA[fuuW.LQlS(42)]===AUsA?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):kcIA=fuuW[fuuW.PTTR(41)]();ornz();break;}});sOgA[fuuW.vyyS(29)](fuuW.zDDS(44),oLaA);UPjA[fuuW.vyyS(29)](fuuW.LQlS(34),()=>Qkcx(NaN===NaN));UjXA[fuuW.vyyS(29)](fuuW.LQlS(34),()=>Qkcx(!![]));document[fuuW.PNiQ(7)](fuuW.vyyS(45))[fuuW.vyyS(29)](fuuW.TSnQ(46),kwvB=>kwvB[fuuW.PNiQ(47)]());}function MxyB(){const gtpB=MFMD[fuuW.TWrR(48)]===fuuW.PTTR(9)?fuuW.PTTR(49):fuuW.PTTR(9);MFMD[fuuW.TWrR(48)]=gtpB;const IusB=kEJD[fuuW.zDDS(12)](fuuW.LQlS(50));IusB[fuuW.b98R(51)][fuuW.zDDS(52)](fuuW.vyyS(53));IusB[fuuW.b98R(51)][fuuW.zDDS(52)](fuuW.TSnQ(54));}function cqjB(ErmB,YmdB,AogB=fuuW.PNiQ(55)){AITB(ErmB,YmdB,AogB);Immp(`${ErmB}${fuuW.TWrR(56)}${YmdB}`);}function AITB(cKWB,wFNB,YGQB=fuuW.PNiQ(55)){const sCHB={[fuuW.PNiQ(55)]:fuuW.PTTR(57),[fuuW.LQlS(58)]:fuuW.b98R(59),[fuuW.zDDS(60)]:fuuW.vyyS(61)};const UDKB=sCHB[YGQB]||fuuW.PTTR(57);const ozBB=document[fuuW.TSnQ(62)](fuuW.PNiQ(63));ozBB[fuuW.TWrR(64)]=`${fuuW.PTTR(65)}${YGQB}`;ozBB[fuuW.LQlS(66)]=`${fuuW.b98R(67)}${UDKB}${fuuW.zDDS(68)}${cKWB}${fuuW.vyyS(69)}${wFNB}${fuuW.TSnQ(70)}`;EzAD[fuuW.PNiQ(71)](ozBB);setTimeout(()=>ozBB[fuuW.b98R(51)][fuuW.TWrR(72)](fuuW.PTTR(73)),10);setTimeout(()=>{ozBB[fuuW.b98R(51)][fuuW.LQlS(74)](fuuW.PTTR(73));ozBB[fuuW.vyyS(29)](fuuW.b98R(75),()=>ozBB[fuuW.LQlS(74)](),{[fuuW.zDDS(76)]:!![]});},900);}function QAEB(){return JSON[fuuW.vyyS(77)](localStorage[fuuW.TSnQ(78)](fuuW.PNiQ(79)))||{};}function saGy(UbJy,oXzy,QYCy,kUty){const MVwy=QAEB();MVwy[UbJy]={[fuuW.PTTR(9)]:oXzy,[fuuW.TWrR(80)]:QYCy,[fuuW.PTTR(81)]:kUty,[fuuW.LQlS(82)]:new Date()[fuuW.b98R(83)]()};localStorage[fuuW.zDDS(84)](fuuW.PNiQ(79),JSON[fuuW.vyyS(85)](MVwy));}function gRny(ISqy){const Imez=QAEB();delete Imez[ISqy];localStorage[fuuW.zDDS(84)](fuuW.PNiQ(79),JSON[fuuW.vyyS(85)](Imez));}function kohz(){const EjYy=QAEB();const glbz=document[fuuW.PNiQ(7)](fuuW.TSnQ(86));glbz[fuuW.LQlS(66)]=fuuW.TSnQ(6);var AgSy=fuuW[fuuW.TWrR(40)]();while(AgSy<fuuW[fuuW.PTTR(41)]())switch(AgSy){case (0x75bcd15-0O726746425):AgSy=Object[fuuW.PNiQ(87)](EjYy)[fuuW.TWrR(88)]===(0x75bcd15-0O726746425)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):AgSy=fuuW[fuuW.PTTR(41)]();{glbz[fuuW.LQlS(66)]=fuuW.LQlS(90);}break;case (15658734^0O73567354):AgSy=fuuW[fuuW.PTTR(41)]();{for(const ciVy in EjYy){const wdMy=document[fuuW.TSnQ(62)](fuuW.PNiQ(63));wdMy[fuuW.TWrR(64)]=fuuW.b98R(91);wdMy[fuuW.LQlS(66)]=`${fuuW.zDDS(92)}${ciVy}${fuuW.vyyS(93)}${ciVy}${fuuW.TSnQ(94)}${ciVy}${fuuW.PNiQ(95)}`;glbz[fuuW.PNiQ(71)](wdMy);}}break;}EXyA[fuuW.vyyS(37)][fuuW.TSnQ(38)]=fuuW.TWrR(96);glbz[fuuW.PTTR(97)](fuuW.LQlS(98))[fuuW.b98R(99)](YePy=>{YePy[fuuW.vyyS(29)](fuuW.LQlS(34),YyCz=>{const AAFz=YyCz[fuuW.LQlS(42)][fuuW.zDDS(100)][fuuW.vyyS(101)];const Uvwz=EjYy[AAFz];var wxzz=fuuW[fuuW.TWrR(40)]();while(wxzz<fuuW[fuuW.PTTR(41)]())switch(wxzz){case (0x75bcd15-0O726746425):wxzz=Uvwz?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):wxzz=fuuW[fuuW.PTTR(41)]();{MlZC[fuuW.TSnQ(102)]=AAFz;MFMD[fuuW.TSnQ(102)]=Uvwz[fuuW.PTTR(9)];EXyA[fuuW.vyyS(37)][fuuW.TSnQ(38)]=fuuW.PNiQ(39);AITB(fuuW.PNiQ(103),`${fuuW.TWrR(104)}${AAFz}${fuuW.PTTR(105)}`,fuuW.LQlS(58));}break;}});});glbz[fuuW.PTTR(97)](fuuW.LQlS(106))[fuuW.b98R(99)](Qsqz=>{Qsqz[fuuW.vyyS(29)](fuuW.LQlS(34),sutz=>{const Mpkz=sutz[fuuW.LQlS(42)][fuuW.zDDS(100)][fuuW.vyyS(101)];gRny(Mpkz);AITB(fuuW.b98R(107),`${fuuW.zDDS(108)}${Mpkz}${fuuW.vyyS(109)}`,fuuW.PNiQ(55));kohz();});});}function ornz(){AUsA[fuuW.b98R(51)][fuuW.LQlS(74)](fuuW.PTTR(73));oncD=[];AwuD[fuuW.vyyS(37)][fuuW.TSnQ(38)]=fuuW.PNiQ(39);cyxD[fuuW.vyyS(37)][fuuW.TSnQ(38)]=fuuW.PNiQ(39);}function oLaA(){const QMdA=YSpA[fuuW.PTTR(97)](fuuW.TSnQ(110));QMdA[fuuW.b98R(99)](kIUz=>kIUz[fuuW.PNiQ(111)]=sOgA[fuuW.PNiQ(111)]);Ujfr();}async function MJXz(gFOz){var IGRz=fuuW[fuuW.TWrR(40)]();while(IGRz<fuuW[fuuW.PTTR(41)]())switch(IGRz){case (0x75bcd15-0O726746425):IGRz=kkWC||oHPD[fuuW.TWrR(112)]?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):IGRz=fuuW[fuuW.PTTR(41)]();{AITB(fuuW.PTTR(113),fuuW.LQlS(114),fuuW.PNiQ(55));return;}break;}const cCIz=MlZC[fuuW.TSnQ(102)][fuuW.b98R(115)]();const EDLz=MFMD[fuuW.TSnQ(102)][fuuW.b98R(115)]();var gdNw=fuuW[fuuW.TWrR(40)]();while(gdNw<fuuW[fuuW.PTTR(41)]())switch(gdNw){case (0x75bcd15-0O726746425):gdNw=!cCIz?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):gdNw=fuuW[fuuW.PTTR(41)]();{AITB(fuuW.zDDS(116),fuuW.vyyS(117),fuuW.zDDS(60));return;}break;}kkWC=!![];QofD=gFOz;oHPD[fuuW.TWrR(112)]=!![];ICGD[fuuW.TWrR(112)]=!![];try{const IeQw=QAEB();const caHw=IeQw[cCIz];let EbKw=caHw?caHw[fuuW.TWrR(80)]:null;let YWAw=(NaN===NaN);var AYDw=fuuW[fuuW.TWrR(40)]();while(AYDw<fuuW[fuuW.PTTR(41)]())switch(AYDw){case (0x75bcd15-0O726746425):AYDw=EbKw?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):AYDw=fuuW[fuuW.PTTR(41)]();{cqjB(fuuW.TSnQ(118),fuuW.PNiQ(119));try{await seRu(EbKw,gFOz,caHw[fuuW.PTTR(81)]);}catch(UTuw){var wVxw=fuuW[fuuW.TWrR(40)]();while(wVxw<fuuW[fuuW.PTTR(41)]())switch(wVxw){case (0x75bcd15-0O726746425):wVxw=UTuw[fuuW.TWrR(120)][fuuW.PTTR(121)](fuuW.LQlS(122))?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):wVxw=fuuW[fuuW.PTTR(41)]();{cqjB(fuuW.b98R(123),fuuW.zDDS(124),fuuW.PNiQ(55));var wplx=fuuW[fuuW.TWrR(40)]();while(wplx<fuuW[fuuW.PTTR(41)]())switch(wplx){case (0x75bcd15-0O726746425):wplx=caHw[fuuW.PTTR(9)]?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):wplx=fuuW[fuuW.PTTR(41)]();{await AMey(gFOz,cCIz,caHw[fuuW.PTTR(9)]);YWAw=!![];}break;case (15658734^0O73567354):wplx=fuuW[fuuW.PTTR(41)]();var Yqox=fuuW[fuuW.TWrR(40)]();while(Yqox<fuuW[fuuW.PTTR(41)]())switch(Yqox){case (0x75bcd15-0O726746425):Yqox=EDLz?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):Yqox=fuuW[fuuW.PTTR(41)]();{await AMey(gFOz,cCIz,EDLz);YWAw=!![];}break;case (15658734^0O73567354):Yqox=fuuW[fuuW.PTTR(41)]();{AITB(fuuW.vyyS(125),fuuW.TSnQ(126),fuuW.zDDS(60));}break;}break;}}break;case (15658734^0O73567354):wVxw=fuuW[fuuW.PTTR(41)]();{throw UTuw;}break;}}}break;}var smfx=fuuW[fuuW.TWrR(40)]();while(smfx<fuuW[fuuW.PTTR(41)]())switch(smfx){case (0x75bcd15-0O726746425):smfx=!EbKw&&!YWAw?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):smfx=fuuW[fuuW.PTTR(41)]();{var Unix=fuuW[fuuW.TWrR(40)]();while(Unix<fuuW[fuuW.PTTR(41)]())switch(Unix){case (0x75bcd15-0O726746425):Unix=!EDLz?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):Unix=fuuW[fuuW.PTTR(41)]();{AITB(fuuW.PNiQ(127),fuuW.TWrR(128),fuuW.zDDS(60));}break;case (15658734^0O73567354):Unix=fuuW[fuuW.PTTR(41)]();{await AMey(gFOz,cCIz,EDLz);}break;}}break;}}catch(ojZw){console[fuuW.zDDS(60)](fuuW.PTTR(129),ojZw);}finally{kkWC=(NaN===NaN);setTimeout(()=>{oHPD[fuuW.TWrR(112)]=(NaN===NaN);ICGD[fuuW.TWrR(112)]=(NaN===NaN);},2500);}}async function Qkcx(kgTw){const MhWw=oDMx();var MBJx=fuuW[fuuW.TWrR(40)]();while(MBJx<fuuW[fuuW.PTTR(41)]())switch(MBJx){case (0x75bcd15-0O726746425):MBJx=MhWw[fuuW.LQlS(130)][fuuW.TWrR(88)]===(0x75bcd15-0O726746425)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):MBJx=fuuW[fuuW.PTTR(41)]();{AITB(fuuW.b98R(131),fuuW.zDDS(132),fuuW.PNiQ(55));return;}break;}ornz();await sWCs(MhWw[fuuW.LQlS(130)],kgTw,MhWw[fuuW.vyyS(133)],MhWw[fuuW.TSnQ(134)]);}function oDMx(){const IyDx=[];YSpA[fuuW.PTTR(97)](fuuW.PNiQ(135))[fuuW.b98R(99)](kAGx=>{const Evxx=kAGx[fuuW.zDDS(12)](fuuW.TWrR(136));var gxAx=fuuW[fuuW.TWrR(40)]();while(gxAx<fuuW[fuuW.PTTR(41)]())switch(gxAx){case (0x75bcd15-0O726746425):gxAx=Evxx[fuuW.PNiQ(111)]?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):gxAx=fuuW[fuuW.PTTR(41)]();{const Asrx=parseInt(Evxx[fuuW.TSnQ(102)]);const cuux=oncD[fuuW.PTTR(137)](cOhy=>cOhy[fuuW.LQlS(138)]===Asrx);var EPky=fuuW[fuuW.TWrR(40)]();while(EPky<fuuW[fuuW.PTTR(41)]())switch(EPky){case (0x75bcd15-0O726746425):EPky=cuux?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):EPky=fuuW[fuuW.PTTR(41)]();{const YKby=kAGx[fuuW.zDDS(12)](fuuW.b98R(139));IyDx[fuuW.zDDS(140)]({...cuux,[fuuW.vyyS(141)]:parseInt(YKby[fuuW.TSnQ(102)])});}break;}}break;}});return {[fuuW.LQlS(130)]:IyDx,[fuuW.vyyS(133)]:parseInt(wlaB[fuuW.TSnQ(102)])||(0O57060516-0xbc614d),[fuuW.TSnQ(134)]:parseInt(QgRA[fuuW.TSnQ(102)])||(0O334664274-0x37368B9)};}async function AMey(UHVx,wJYx,QEPx){const sGSx={[fuuW.TSnQ(142)]:fuuW.PNiQ(143),[fuuW.TWrR(144)]:fuuW.PTTR(145),[fuuW.LQlS(138)]:wJYx,[fuuW.PTTR(9)]:QEPx};const UfUu={[fuuW.LQlS(146)]:fuuW.b98R(147),[fuuW.zDDS(148)]:fuuW.PNiQ(143),[fuuW.vyyS(149)]:fuuW.PTTR(145),[fuuW.TSnQ(150)]:UrlD[fuuW.LQlS(2)],[fuuW.PNiQ(151)]:fuuW.b98R(147),[fuuW.TWrR(152)]:fuuW.PTTR(153),[fuuW.LQlS(154)]:fuuW.b98R(155),[fuuW.zDDS(156)]:fuuW.vyyS(157),[fuuW.TSnQ(158)]:fuuW.PNiQ(159),[fuuW.TWrR(160)]:fuuW.PTTR(161),[fuuW.LQlS(162)]:fuuW.b98R(163)};try{cqjB(fuuW.TSnQ(118),fuuW.zDDS(164));const whXu=await kwDr(`${UrlD[fuuW.TWrR(0)]}${fuuW.vyyS(165)}`,fuuW.TSnQ(166),UfUu,sGSx);saGy(wJYx,QEPx,whXu[fuuW.PNiQ(167)],whXu[fuuW.PTTR(81)]);await seRu(whXu[fuuW.PNiQ(167)],UHVx,whXu[fuuW.PTTR(81)]);}catch(QcOu){cqjB(fuuW.TWrR(168),fuuW.PTTR(169),fuuW.zDDS(60));throw QcOu;}}async function seRu(MZHu,obLu,IWBu){try{cqjB(fuuW.LQlS(170),fuuW.b98R(171));const kYEu=await kwDr(`${UrlD[fuuW.TWrR(0)]}${fuuW.zDDS(172)}`,fuuW.vyyS(173),{...IuAr(),[fuuW.TSnQ(174)]:MZHu});var kssv=fuuW[fuuW.TWrR(40)]();while(kssv<fuuW[fuuW.PTTR(41)]())switch(kssv){case (0x75bcd15-0O726746425):kssv=kYEu[fuuW.PNiQ(175)]&&kYEu[fuuW.PNiQ(175)][fuuW.TWrR(88)]>(0x75bcd15-0O726746425)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):kssv=fuuW[fuuW.PTTR(41)]();{let Mtvv=new Set();let gpmv=new Map();let Iqpv=kYEu[fuuW.PNiQ(175)][(0x75bcd15-0O726746425)][fuuW.TWrR(176)];kYEu[fuuW.PNiQ(175)][fuuW.b98R(99)](cmgv=>{Mtvv[fuuW.TWrR(72)](cmgv[fuuW.TWrR(176)]);gpmv[fuuW.PTTR(177)](cmgv[fuuW.LQlS(138)][fuuW.LQlS(178)](),cmgv[fuuW.TWrR(176)]);var Enjv=fuuW[fuuW.TWrR(40)]();while(Enjv<fuuW[fuuW.PTTR(41)]())switch(Enjv){case (0x75bcd15-0O726746425):Enjv=IWBu?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):Enjv=fuuW[fuuW.PTTR(41)]();{Mtvv[fuuW.TWrR(72)](`${cmgv[fuuW.TWrR(176)]}${fuuW.b98R(179)}${IWBu}`);}break;}});const Yiav=JSON[fuuW.vyyS(85)](kYEu);const Akdv=Yiav[fuuW.zDDS(180)](/"id"\s*:\s*(\d+)(?!\d)/g)||[];Akdv[fuuW.b98R(99)](AEQv=>{const cGTv=AEQv[fuuW.zDDS(180)](/\d+/)[(0x75bcd15-0O726746425)];var wBKv=fuuW[fuuW.TWrR(40)]();while(wBKv<fuuW[fuuW.PTTR(41)]())switch(wBKv){case (0x75bcd15-0O726746425):wBKv=cGTv&&!gpmv[fuuW.vyyS(181)](cGTv)&&!Mtvv[fuuW.vyyS(181)](cGTv)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):wBKv=fuuW[fuuW.PTTR(41)]();{Mtvv[fuuW.TWrR(72)](cGTv);}break;}});const YCNv=Array[fuuW.TSnQ(182)](Mtvv);let syEv=await kket(MZHu,YCNv,obLu);syEv[fuuW.b98R(99)](UzHv=>{var ovyv=fuuW[fuuW.TWrR(40)]();while(ovyv<fuuW[fuuW.PTTR(41)]())switch(ovyv){case (0x75bcd15-0O726746425):ovyv=MxGr(UzHv)&&UzHv[fuuW.PNiQ(183)]===null?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):ovyv=fuuW[fuuW.PTTR(41)]();{UzHv[fuuW.PNiQ(183)]=fuuW.b98R(35);}break;}});var QwBv=fuuW[fuuW.TWrR(40)]();while(QwBv<fuuW[fuuW.PTTR(41)]())switch(QwBv){case (0x75bcd15-0O726746425):QwBv=syEv[fuuW.TWrR(88)]>(0x75bcd15-0O726746425)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):QwBv=fuuW[fuuW.PTTR(41)]();{oncD=syEv[fuuW.TWrR(184)](QQow=>{let sSrw=null;var MNiw=fuuW[fuuW.TWrR(40)]();while(MNiw<fuuW[fuuW.PTTR(41)]())switch(MNiw){case (0x75bcd15-0O726746425):MNiw=QQow[fuuW.PTTR(185)]&&QQow[fuuW.PTTR(185)][fuuW.TWrR(176)]?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):MNiw=fuuW[fuuW.PTTR(41)]();{sSrw=QQow[fuuW.PTTR(185)][fuuW.TWrR(176)];}break;case (15658734^0O73567354):MNiw=fuuW[fuuW.PTTR(41)]();{const oPlw=QQow[fuuW.LQlS(186)];var IKcw=fuuW[fuuW.TWrR(40)]();while(IKcw<fuuW[fuuW.PTTR(41)]())switch(IKcw){case (0x75bcd15-0O726746425):IKcw=gpmv[fuuW.vyyS(181)](oPlw)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):IKcw=fuuW[fuuW.PTTR(41)]();{sSrw=gpmv[fuuW.b98R(187)](oPlw);}break;case (15658734^0O73567354):IKcw=fuuW[fuuW.PTTR(41)]();var kMfw=fuuW[fuuW.TWrR(40)]();while(kMfw<fuuW[fuuW.PTTR(41)]())switch(kMfw){case (0x75bcd15-0O726746425):kMfw=typeof oPlw===fuuW.zDDS(188)&&oPlw[fuuW.PTTR(121)](fuuW.b98R(179))?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):kMfw=fuuW[fuuW.PTTR(41)]();{sSrw=oPlw[fuuW.vyyS(189)](fuuW.b98R(179))[(0x75bcd15-0O726746425)];}break;case (15658734^0O73567354):kMfw=fuuW[fuuW.PTTR(41)]();var EHWv=fuuW[fuuW.TWrR(40)]();while(EHWv<fuuW[fuuW.PTTR(41)]())switch(EHWv){case (0x75bcd15-0O726746425):EHWv=typeof oPlw===fuuW.zDDS(188)&&oPlw[fuuW.TSnQ(190)](fuuW.PNiQ(191))?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):EHWv=fuuW[fuuW.PTTR(41)]();{sSrw=oPlw;}break;}break;}break;}}break;}var gJZv=fuuW[fuuW.TWrR(40)]();while(gJZv<fuuW[fuuW.PTTR(41)]())switch(gJZv){case (0x75bcd15-0O726746425):gJZv=!sSrw||!sSrw[fuuW.TSnQ(190)](fuuW.PNiQ(191))?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):gJZv=fuuW[fuuW.PTTR(41)]();{sSrw=Iqpv;}break;}return {...QQow,[fuuW.TWrR(80)]:MZHu,[fuuW.TWrR(192)]:sSrw,[fuuW.TWrR(48)]:obLu};});ICOt(oncD,obLu);cqjB(fuuW.LQlS(170),`${fuuW.PTTR(193)}${oncD[fuuW.TWrR(88)]}${fuuW.LQlS(194)}`);}break;case (15658734^0O73567354):QwBv=fuuW[fuuW.PTTR(41)]();{cqjB(fuuW.b98R(195),fuuW.zDDS(196));AITB(fuuW.vyyS(197),fuuW.TSnQ(198),fuuW.PNiQ(55));}break;}}break;case (15658734^0O73567354):kssv=fuuW[fuuW.PTTR(41)]();{cqjB(fuuW.b98R(195),fuuW.PNiQ(199));AITB(fuuW.TWrR(200),fuuW.PTTR(201),fuuW.PNiQ(55));}break;}}catch(Iibt){cqjB(fuuW.zDDS(116),fuuW.LQlS(202));AITB(fuuW.zDDS(116),fuuW.LQlS(202),fuuW.zDDS(60));throw Iibt;}}async function kket(EfVs,ghYs,AcPs=fuuW.b98R(203)){const ceSs={[fuuW.zDDS(204)]:100,[fuuW.vyyS(205)]:0,[fuuW.TSnQ(206)]:NaN===NaN,[fuuW.PNiQ(207)]:!![],[fuuW.TWrR(208)]:NaN===NaN,[fuuW.PTTR(209)]:!![]};var wZIs=fuuW[fuuW.TWrR(40)]();while(wZIs<fuuW[fuuW.PTTR(41)]())switch(wZIs){case (0x75bcd15-0O726746425):wZIs=AcPs===fuuW.zDDS(36)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):wZIs=fuuW[fuuW.PTTR(41)]();{ceSs[fuuW.LQlS(210)]=!![];ceSs[fuuW.b98R(211)]=(NaN===NaN);}break;case (15658734^0O73567354):wZIs=fuuW[fuuW.PTTR(41)]();{ceSs[fuuW.LQlS(210)]=(NaN===NaN);ceSs[fuuW.b98R(211)]=!![];}break;}const YaMs=`${fuuW.zDDS(212)}${encodeURIComponent(fuuW.b98R(35))}${fuuW.vyyS(213)}${encodeURIComponent(fuuW.TSnQ(214))}`;const Yuzt=ghYs[fuuW.TWrR(184)](AwCt=>{return `${fuuW.PNiQ(215)}${encodeURIComponent(AwCt)}`;})[fuuW.TWrR(216)](fuuW.PTTR(217));const Urtt=`${UrlD[fuuW.TWrR(0)]}${fuuW.LQlS(218)}${Object[fuuW.b98R(219)](ceSs)[fuuW.TWrR(184)](([wtwt,Qont])=>`${wtwt}${fuuW.zDDS(220)}${Qont}`)[fuuW.TWrR(216)](fuuW.PTTR(217))}${fuuW.PTTR(217)}${Yuzt}${fuuW.PTTR(217)}${YaMs}`;const sqqt={...IuAr(),[fuuW.TSnQ(174)]:EfVs};try{const Mlht=await kwDr(Urtt,fuuW.vyyS(173),sqqt);let onkt=Mlht;var oHXt=fuuW[fuuW.TWrR(40)]();while(oHXt<fuuW[fuuW.PTTR(41)]())switch(oHXt){case (0x75bcd15-0O726746425):oHXt=AcPs===fuuW.zDDS(36)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):oHXt=fuuW[fuuW.PTTR(41)]();{onkt=onkt[fuuW.vyyS(221)](QIau=>!wFVr(QIau));}break;}let kERt=onkt[fuuW.TWrR(184)](MFUt=>({...MFUt,[fuuW.TWrR(80)]:EfVs,[fuuW.TWrR(192)]:MFUt[fuuW.LQlS(186)],[fuuW.TWrR(48)]:AcPs}));return kERt;}catch(gBLt){return [];}}function ICOt(cyFt,EzIt){YSpA[fuuW.LQlS(66)]=fuuW.TSnQ(6);Ujfr();var ETvu=fuuW[fuuW.TWrR(40)]();while(ETvu<fuuW[fuuW.PTTR(41)]())switch(ETvu){case (0x75bcd15-0O726746425):ETvu=cyFt[fuuW.TWrR(88)]===(0x75bcd15-0O726746425)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(89)]();break;case (0O57060516-0xbc614d):ETvu=fuuW[fuuW.PTTR(41)]();{YSpA[fuuW.LQlS(66)]=fuuW.TSnQ(222);[UPjA,sOgA,UjXA][fuuW.b98R(99)](gVyu=>gVyu[fuuW.TWrR(112)]=!![]);}break;case (15658734^0O73567354):ETvu=fuuW[fuuW.PTTR(41)]();{cyFt[fuuW.b98R(99)](AQpu=>{const cSsu=wFVr(AQpu)&&EzIt===fuuW.zDDS(36);let wNju=EzIt===fuuW.b98R(35)?(AQpu[fuuW.PNiQ(183)]===fuuW.TSnQ(214)?fuuW.PNiQ(223):fuuW.TWrR(224)):fuuW.TSnQ(6);const YOmu=document[fuuW.TSnQ(62)](fuuW.PNiQ(63));YOmu[fuuW.TWrR(64)]=`${fuuW.PTTR(225)}${wFVr(AQpu)?fuuW.LQlS(226):fuuW.TSnQ(6)}`;YOmu[fuuW.LQlS(66)]=`${fuuW.b98R(227)}${AQpu[fuuW.LQlS(138)]}${fuuW.zDDS(228)}${AQpu[fuuW.LQlS(138)]}${fuuW.vyyS(229)}${cSsu?fuuW.TWrR(112):fuuW.TSnQ(6)}${fuuW.TSnQ(230)}${AQpu[fuuW.LQlS(138)]}${fuuW.PNiQ(231)}${AQpu[fuuW.b98R(235)]}${fuuW.TWrR(232)}${wNju}${fuuW.PTTR(233)}${cSsu?`${fuuW.zDDS(236)}`:fuuW.TSnQ(6)}${fuuW.LQlS(234)}`;YSpA[fuuW.PNiQ(71)](YOmu);const sKdu=YOmu[fuuW.zDDS(12)](fuuW.TWrR(136));YOmu[fuuW.vyyS(29)](fuuW.LQlS(34),ULgu=>{var wlir=fuuW[fuuW.TWrR(40)]();while(wlir<fuuW[fuuW.PTTR(41)]())switch(wlir){case (0x75bcd15-0O726746425):wlir=ULgu[fuuW.LQlS(42)]!==sKdu&&!sKdu[fuuW.TWrR(112)]?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):wlir=fuuW[fuuW.PTTR(41)]();{sKdu[fuuW.PNiQ(111)]=!sKdu[fuuW.PNiQ(111)];Ujfr();}break;}});sKdu[fuuW.vyyS(29)](fuuW.zDDS(44),Ujfr);});[UPjA,sOgA,UjXA][fuuW.b98R(99)](Ymlr=>Ymlr[fuuW.TWrR(112)]=(NaN===NaN));}break;}wRmA[fuuW.vyyS(237)]=EzIt===fuuW.b98R(35)?fuuW.TSnQ(238):fuuW.PNiQ(239);AUsA[fuuW.b98R(51)][fuuW.TWrR(72)](fuuW.PTTR(73));var sicr=fuuW[fuuW.TWrR(40)]();while(sicr<fuuW[fuuW.PTTR(41)]())switch(sicr){case (0x75bcd15-0O726746425):sicr=window[fuuW.TWrR(240)]>=1500?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):sicr=fuuW[fuuW.PTTR(41)]();{AwuD[fuuW.vyyS(37)][fuuW.TSnQ(38)]=fuuW.PTTR(241);cyxD[fuuW.vyyS(37)][fuuW.TSnQ(38)]=fuuW.PTTR(241);}break;}}function Ujfr(){const ofWq=YSpA[fuuW.PTTR(97)](fuuW.TSnQ(110));var QgZq=fuuW[fuuW.TWrR(40)]();while(QgZq<fuuW[fuuW.PTTR(41)]())switch(QgZq){case (0x75bcd15-0O726746425):QgZq=ofWq[fuuW.TWrR(88)]===(0x75bcd15-0O726746425)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):QgZq=fuuW[fuuW.PTTR(41)]();{sOgA[fuuW.PNiQ(111)]=(NaN===NaN);sOgA[fuuW.LQlS(242)]=(NaN===NaN);return;}break;}const kcQq=Array[fuuW.TSnQ(182)](ofWq)[fuuW.vyyS(221)](MdTq=>MdTq[fuuW.PNiQ(111)])[fuuW.TWrR(88)];sOgA[fuuW.PNiQ(111)]=kcQq===ofWq[fuuW.TWrR(88)];sOgA[fuuW.LQlS(242)]=kcQq>(0x75bcd15-0O726746425)&&kcQq<ofWq[fuuW.TWrR(88)];}function MxGr(ozJr){return (NaN===NaN);}function IuAr(){return {[fuuW.PNiQ(151)]:fuuW.b98R(147),[fuuW.LQlS(146)]:fuuW.b98R(147),[fuuW.zDDS(148)]:fuuW.PNiQ(143),[fuuW.vyyS(149)]:fuuW.PTTR(145),[fuuW.TSnQ(150)]:UrlD[fuuW.LQlS(2)],[fuuW.b98R(243)]:fuuW.zDDS(244),[fuuW.zDDS(156)]:fuuW.vyyS(245),[fuuW.TSnQ(158)]:fuuW.PNiQ(159),[fuuW.TWrR(160)]:fuuW.PTTR(161)};}async function kwDr(Erur,gtxr=fuuW.vyyS(173),Aoor={},cqrr=null){const cKes={[fuuW.TSnQ(246)]:gtxr,[fuuW.PNiQ(247)]:{...Aoor}};var ELhs=fuuW[fuuW.TWrR(40)]();while(ELhs<fuuW[fuuW.PTTR(41)]())switch(ELhs){case (0x75bcd15-0O726746425):ELhs=cqrr?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):ELhs=fuuW[fuuW.PTTR(41)]();cKes[fuuW.TWrR(248)]=JSON[fuuW.vyyS(85)](cqrr);break;}const YGYr=await fetch(Erur,cKes);var AIbs=fuuW[fuuW.TWrR(40)]();while(AIbs<fuuW[fuuW.PTTR(41)]())switch(AIbs){case (0x75bcd15-0O726746425):AIbs=!YGYr[fuuW.PTTR(249)]?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):AIbs=fuuW[fuuW.PTTR(41)]();{const UDSr=await YGYr[fuuW.PTTR(49)]();throw new Error(`${fuuW.LQlS(250)}${YGYr[fuuW.vyyS(253)]}${fuuW.b98R(251)}${gtxr}${fuuW.zDDS(252)}${Erur}${fuuW.TWrR(56)}${UDSr}`);}break;}return YGYr[fuuW.TSnQ(254)]();}function wFVr(QAMr){return QAMr[fuuW.PNiQ(255)][fuuW.TWrR(256)](sCPr=>sCPr[fuuW.PTTR(257)]()[fuuW.PTTR(121)](fuuW.LQlS(226)))||QAMr[fuuW.b98R(235)][fuuW.PTTR(257)]()[fuuW.PTTR(121)](fuuW.LQlS(258));}async function sWCs(UXFs,oTws,QUzs,kQqs){const MRts=UXFs[fuuW.vyyS(221)](gNks=>!(QofD===fuuW.zDDS(36)&&wFVr(gNks)));var IOns=fuuW[fuuW.TWrR(40)]();while(IOns<fuuW[fuuW.PTTR(41)]())switch(IOns){case (0x75bcd15-0O726746425):IOns=MRts[fuuW.TWrR(88)]===(0x75bcd15-0O726746425)?fuuW[fuuW.b98R(43)]():fuuW[fuuW.PTTR(41)]();break;case (0O57060516-0xbc614d):IOns=fuuW[fuuW.PTTR(41)]();{AITB(fuuW.b98R(131),fuuW.b98R(259),fuuW.PNiQ(55));return;}break;}const kopp={[fuuW.LQlS(130)]:MRts[fuuW.TWrR(184)](Mpsp=>({[fuuW.zDDS(260)]:Mpsp[fuuW.LQlS(138)],[fuuW.b98R(235)]:Mpsp[fuuW.b98R(235)],[fuuW.vyyS(261)]:Mpsp[fuuW.vyyS(261)],[fuuW.PNiQ(255)]:Mpsp[fuuW.PNiQ(255)],[fuuW.PNiQ(183)]:Mpsp[fuuW.PNiQ(183)],[fuuW.LQlS(186)]:Mpsp[fuuW.LQlS(186)],[fuuW.vyyS(141)]:Mpsp[fuuW.vyyS(141)]})),[fuuW.PNiQ(167)]:MRts[(0x75bcd15-0O726746425)]?.[fuuW.TWrR(80)],[fuuW.TSnQ(262)]:MRts[(0x75bcd15-0O726746425)]?.[fuuW.TWrR(192)],[fuuW.PNiQ(263)]:QUzs,[fuuW.TWrR(264)]:kQqs,[fuuW.PTTR(265)]:oTws};try{cqjB(fuuW.LQlS(266),`${fuuW.b98R(267)}${MRts[fuuW.TWrR(88)]}${fuuW.zDDS(268)}`,fuuW.PNiQ(55));await kwDr(UrlD[fuuW.zDDS(4)],fuuW.TSnQ(166),{[fuuW.PNiQ(151)]:fuuW.b98R(147)},kopp);cqjB(fuuW.vyyS(269),`${MRts[fuuW.TWrR(88)]}${fuuW.TSnQ(270)}`,fuuW.LQlS(58));}catch(gljp){cqjB(fuuW.PNiQ(271),`${fuuW.TWrR(272)}${gljp[fuuW.TWrR(120)]}`,fuuW.zDDS(60));}}function Immp(cidp){console[fuuW.PTTR(273)](`${fuuW.LQlS(274)}${cidp}${fuuW.b98R(275)}`);}
+    </script>
+
+
+</body></html>
